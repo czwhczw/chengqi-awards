@@ -6,10 +6,7 @@
     "nominations": 7,
     "votes": 0,
     "reviews": [{ "author": "团子大家族", "text": "向日葵花海那段看完直接爆哭，永远的人生必看 (ToT)" }],
-    "images": [
-      { "url": "https://i.imgur.com/IaEJKue.jpg", "caption": "After Story · 向日葵花海名场面" },
-      { "url": "https://upload.wikimedia.org/wikipedia/zh/c/c5/CLANNAD_PC_common_version_cover.jpg?utm_source=zh.wikipedia.org&utm_campaign=index&utm_content=original", "caption": "PC 版经典官方封面" }
-    ]
+    "images": [{ "url": "assets/w1.jpg", "caption": "樱花坡道 · 经典意象" }]
   },
   {
     "id": "w2",
@@ -18,10 +15,7 @@
     "nominations": 8,
     "votes": 0,
     "reviews": [{ "author": "北原同学", "text": "又到了雪花飘落的季节……胃疼归胃疼，但真的神啊！" }],
-    "images": [
-      { "url": "https://thevaultpublication.com/wp-content/uploads/2014/10/white-album-2-1-real.png", "caption": "冬日飞雪 · 动画名场面" },
-      { "url": "https://mediaproxy.tvtropes.org/width/1200/https://static.tvtropes.org/pmwiki/pub/images/white_album_2_extended.jpg", "caption": "Extended Edition 官方封面" }
-    ]
+    "images": [{ "url": "assets/w2.jpg", "caption": "雪夜音乐室 · 经典意象" }]
   },
   {
     "id": "w3",
@@ -30,10 +24,7 @@
     "nominations": 6,
     "votes": 0,
     "reviews": [{ "author": "等效交换", "text": "剧情严丝合缝，看完再也很难遇到这种神作了" }],
-    "images": [
-      { "url": "https://static.fandomspot.com/images/12/11116/00-featured-again-intro-al-elric-standing-on-a-field-opening-fmv.jpg", "caption": "OP1 Again · 原野名场面" },
-      { "url": "https://cdn.displate.com/artwork/2025-12-04/6546b72f27a2ef09363b67929b7ceeab_0f294c992c57db32df53e601e11741c9.jpg?speedsize=w_681", "caption": "钢之炼金术师 FA 主视觉" }
-    ]
+    "images": [{ "url": "assets/w3.jpg", "caption": "炼成阵与怀表 · 经典意象" }]
   },
   {
     "id": "w4",
@@ -42,10 +33,7 @@
     "nominations": 6,
     "votes": 0,
     "reviews": [{ "author": "凤凰院凶真", "text": "前期越日常，后面越头皮发麻，El Psy Kongroo！" }],
-    "images": [
-      { "url": "https://preview.redd.it/on-my-3rd-rewatch-and-this-scene-still-urks-me-v0-zdhai5bxcggg1.jpeg?auto=webp&s=6f0b4fa1f49e745dbb6758ebe78179f10bd16d95", "caption": "黄昏天台 · 动画名场面" },
-      { "url": "https://preview.redd.it/steins-gate-0-updated-key-visual-v0-qe1kv0h1d5m01.jpg?auto=webp&s=a3a007ed1f415c0899654ce269d4ca1a0407155e", "caption": "命运石之门 0 官方主视觉" }
-    ]
+    "images": [{ "url": "assets/w4.jpg", "caption": "秋叶原黄昏与辉光管 · 经典意象" }]
   },
   {
     "id": "w5",
@@ -54,10 +42,7 @@
     "nominations": 5,
     "votes": 0,
     "reviews": [{ "author": "麦狼商队", "text": "赫萝与金色麦田，看完就想喝苹果酒 (´∀`)" }],
-    "images": [
-      { "url": "https://images2.alphacoders.com/960/960331.png", "caption": "金色麦田与苹果马车" },
-      { "url": "https://external-preview.redd.it/spice-and-wolf-new-anime-key-visual-v0-yZGifgn6xS23FDUP8uKz6xLd3b5ia2H3BEWETwgx7uA.jpeg?width=640&crop=smart&auto=webp&s=4db59fc60b0ebb94d09ce9a564411ab633595da3", "caption": "2024 新版动画官方主视觉" }
-    ]
+    "images": [{ "url": "assets/w5.jpg", "caption": "金色麦田与商队 · 经典意象" }]
   },
   {
     "id": "w7",
@@ -66,9 +51,6 @@
     "nominations": 5,
     "votes": 0,
     "reviews": [{ "author": "林克先生", "text": "海拉鲁的风吹进来那一刻，真的忘记时间了。" }],
-    "images": [
-      { "url": "https://external-preview.redd.it/legend-of-zelda-breath-of-the-wild-high-resolution-v0-3_5Ez8xR0ReNWcfHIxME-1i9PvH9NtrahYOXobAFF1w.jpeg?auto=webp&s=e391ecca659787a260079a649b09c69039f2163b", "caption": "初始台地眺望海拉鲁名场面" },
-      { "url": "https://static0.dualshockersimages.com/wordpress/wp-content/uploads/2017/01/NintendoSwitch_TLOZBreathoftheWild_artwork_illustration_02.jpg", "caption": "旷野之息官方艺术主视觉" }
-    ]
+    "images": [{ "url": "assets/w7.jpg", "caption": "海拉鲁高地遗迹 · 经典意象" }]
   }
 ]

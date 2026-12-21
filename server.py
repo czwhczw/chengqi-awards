@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """
-澄空学院 · 首届「十二澄器」决赛投票后端 (零依赖 Python 3 + SQLite)
+澄空学院 · 首届「十二澄器」决赛投票极速后端 (零依赖 Python 3 + SQLite + Gzip 压缩 + 静态缓存)
 运行：python3 server.py
 访问：http://localhost:8000
 """
+import gzip
 import json
 import os
 import sqlite3
@@ -38,7 +39,6 @@ def init_db():
             PRIMARY KEY (voter_id, work_id)
         )
     """)
-    # Seed works from works.json only if not already present (preserves existing votes)
     if os.path.exists(WORKS_JSON):
         with open(WORKS_JSON, "r", encoding="utf-8") as f:
             items = json.load(f)
@@ -64,13 +64,26 @@ class Handler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=BASE_DIR, **kwargs)
 
-    def _send_json(self, code, data):
-        body = json.dumps(data, ensure_ascii=False).encode("utf-8")
+    def end_headers(self):
+        if self.path.startswith("/assets/"):
+            self.send_header("Cache-Control", "public, max-age=604800")
+        super().end_headers()
+
+    def _send_bytes(self, code, content_type, raw_bytes):
+        accept_enc = self.headers.get("Accept-Encoding", "")
+        use_gzip = "gzip" in accept_enc and len(raw_bytes) > 512
+        body = gzip.compress(raw_bytes, compresslevel=6) if use_gzip else raw_bytes
         self.send_response(code)
-        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Type", content_type)
+        if use_gzip:
+            self.send_header("Content-Encoding", "gzip")
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
+
+    def _send_json(self, code, data):
+        raw = json.dumps(data, ensure_ascii=False).encode("utf-8")
+        self._send_bytes(code, "application/json; charset=utf-8", raw)
 
     def _read_json(self):
         length = int(self.headers.get("Content-Length", 0))
@@ -80,6 +93,11 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         parsed = urlparse(self.path)
+        if parsed.path in ("/", "/index.html"):
+            index_path = os.path.join(BASE_DIR, "index.html")
+            with open(index_path, "rb") as f:
+                return self._send_bytes(200, "text/html; charset=utf-8", f.read())
+
         if parsed.path == "/api/state":
             qs = parse_qs(parsed.query)
             voter_id = (qs.get("voter_id", [""])[0] or "").strip()
@@ -109,12 +127,8 @@ class Handler(SimpleHTTPRequestHandler):
                 }
                 for r in rows
             ]
-            return self._send_json(
-                200,
-                {"works": works, "my_votes": my_votes, "max_votes": MAX_VOTES},
-            )
-        if parsed.path == "/":
-            self.path = "/index.html"
+            return self._send_json(200, {"works": works, "my_votes": my_votes, "max_votes": MAX_VOTES})
+
         return super().do_GET()
 
     def do_POST(self):
@@ -130,8 +144,7 @@ class Handler(SimpleHTTPRequestHandler):
 
             conn = sqlite3.connect(DB_PATH)
             c = conn.cursor()
-            exists_work = c.execute("SELECT 1 FROM works WHERE id=?", (work_id,)).fetchone()
-            if not exists_work:
+            if not c.execute("SELECT 1 FROM works WHERE id=?", (work_id,)).fetchone():
                 conn.close()
                 return self._send_json(404, {"error": "作品不存在"})
 
@@ -167,5 +180,5 @@ class Handler(SimpleHTTPRequestHandler):
 
 if __name__ == "__main__":
     init_db()
-    print(f"澄空学院「十二澄器」投票服务已启动：http://localhost:{PORT}  (每人最多 {MAX_VOTES} 票)")
+    print(f"澄空学院「十二澄器」极速投票服务已启动：http://localhost:{PORT}  (每人最多 {MAX_VOTES} 票)")
     ThreadingHTTPServer(("0.0.0.0", PORT), Handler).serve_forever()
