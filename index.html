@@ -4,8 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>澄空学院 · 首届「十二澄器」典藏评鉴</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <script>
     tailwind.config = {
@@ -30,7 +33,7 @@
             tagNText: '#825F28'
           },
           fontFamily: {
-            serif: ['"Noto Serif SC"', '"Songti SC"', '"STSong"', 'Georgia', 'serif'],
+            serif: ['"Noto Serif SC"', '"Cormorant Garamond"', '"Songti SC"', '"STSong"', 'Georgia', 'serif'],
             sans: ['"Inter"', '"PingFang SC"', '"Hiragino Sans GB"', '"Microsoft YaHei"', 'sans-serif']
           }
         }
@@ -39,11 +42,15 @@
   </script>
   <style>
     body {
-      background-color: #F8F4EC;
+      background-color: #FAF6F0;
       background-image:
-        radial-gradient(rgba(176, 141, 79, 0.14) 0.7px, transparent 0.7px),
-        linear-gradient(180deg, #FCF9F3 0%, #F4EEE3 100%);
-      background-size: 28px 28px, 100% 100%;
+        radial-gradient(circle at 88% 8%, rgba(248, 187, 208, 0.26) 0%, transparent 42%),
+        radial-gradient(circle at 10% 34%, rgba(235, 206, 152, 0.20) 0%, transparent 46%),
+        radial-gradient(circle at 75% 82%, rgba(252, 213, 224, 0.20) 0%, transparent 44%),
+        radial-gradient(rgba(176, 141, 79, 0.11) 0.7px, transparent 0.7px),
+        linear-gradient(180deg, #FFFDF9 0%, #F9F2EA 55%, #F5ECE4 100%);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px, 100% 100%;
+      background-attachment: fixed;
       color: #1A1714;
       overflow-x: hidden;
     }
@@ -60,20 +67,22 @@
     }
 
     .gallery-card {
-      background: #FFFEFC;
-      border: 1px solid rgba(26, 23, 20, 0.1);
-      box-shadow: 0 2px 10px rgba(26, 23, 20, 0.03), 0 12px 32px -16px rgba(26, 23, 20, 0.12);
+      background: rgba(255, 254, 252, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(176, 141, 79, 0.18);
+      border-radius: 16px;
+      box-shadow: 0 2px 12px rgba(26, 23, 20, 0.03), 0 14px 36px -18px rgba(130, 82, 92, 0.16);
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.3s ease;
     }
     .gallery-card:hover {
       transform: translateY(-2px);
-      border-color: rgba(176, 141, 79, 0.45);
-      box-shadow: 0 4px 14px rgba(26, 23, 20, 0.05), 0 20px 40px -16px rgba(26, 23, 20, 0.18);
+      border-color: rgba(224, 134, 160, 0.5);
+      box-shadow: 0 6px 18px rgba(244, 143, 177, 0.12), 0 22px 42px -16px rgba(26, 23, 20, 0.16);
     }
 
     .gold-rule {
       height: 1px;
-      background: linear-gradient(90deg, transparent 0%, rgba(176, 141, 79, 0.65) 18%, rgba(176, 141, 79, 0.65) 82%, transparent 100%);
+      background: linear-gradient(90deg, transparent 0%, rgba(238, 152, 178, 0.65) 20%, rgba(176, 141, 79, 0.7) 50%, rgba(238, 152, 178, 0.65) 80%, transparent 100%);
     }
 
     .seal-stamp {
@@ -85,21 +94,24 @@
     }
 
     .tab-active {
-      background: #1A1714;
-      color: #F8F4EC;
+      background: linear-gradient(135deg, #25201C 0%, #1A1714 100%);
+      color: #FDF8F2;
+      border-radius: 10px;
       box-shadow: 0 6px 18px rgba(26, 23, 20, 0.22);
     }
 
     .plate-card {
-      background: #FFFEFC;
-      border: 1px solid rgba(26, 23, 20, 0.12);
-      padding: 6px;
+      background: rgba(255, 254, 252, 0.95);
+      border: 1px solid rgba(176, 141, 79, 0.2);
+      border-radius: 14px;
+      padding: 7px;
+      box-shadow: 0 4px 16px -6px rgba(26, 23, 20, 0.08);
       transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease;
     }
     .plate-card:hover {
       transform: translateY(-4px);
-      border-color: #B08D4F;
-      box-shadow: 0 18px 34px -14px rgba(26, 23, 20, 0.26);
+      border-color: rgba(232, 138, 166, 0.65);
+      box-shadow: 0 18px 36px -14px rgba(180, 95, 118, 0.26);
     }
 
     .fade-in {
@@ -139,8 +151,50 @@
       height: 100%;
       pointer-events: none;
       z-index: 20;
-      opacity: 0.5;
+      opacity: 0.85;
       transition: opacity 0.4s ease;
+    }
+
+    .title-ink-gold {
+      background: linear-gradient(120deg, #1E1916 0%, #4A3828 48%, #9A6D4A 76%, #241D19 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-frame::after {
+      content: '';
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(255, 248, 240, 0.24);
+      border-radius: 12px;
+      pointer-events: none;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+    .pulse-dot {
+      animation: pulseDot 2.2s ease-in-out infinite;
+    }
+    .hof-ceremonial {
+      background:
+        radial-gradient(circle at 86% 18%, rgba(244, 152, 182, 0.22) 0%, transparent 48%),
+        radial-gradient(circle at 12% 88%, rgba(214, 176, 108, 0.20) 0%, transparent 50%),
+        linear-gradient(135deg, #211C19 0%, #2C2321 52%, #191513 100%);
+      border: 1px solid rgba(214, 176, 108, 0.32);
+      box-shadow: 0 18px 44px -18px rgba(26, 20, 18, 0.55);
+    }
+    .input-luxury {
+      border-radius: 12px;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+    .input-luxury:focus {
+      border-color: #D48A9E;
+      box-shadow: 0 0 0 3px rgba(232, 138, 166, 0.18);
+      background-color: #FFFFFF;
+    }
+    #backToTopBtn {
+      transition: opacity 0.3s ease, transform 0.3s ease, border-color 0.25s ease;
     }
   </style>
 </head>
@@ -149,10 +203,10 @@
   <canvas id="petalCanvas" aria-hidden="true"></canvas>
 
   <!-- Minimal Luxury Top Bar -->
-  <header class="sticky top-0 z-30 bg-[#F8F4EC]/90 backdrop-blur-md border-b border-hairline">
+  <header class="sticky top-0 z-30 bg-[#FFFDF9]/82 backdrop-blur-xl border-b border-[#B08D4F]/20 shadow-[0_2px_20px_-8px_rgba(176,141,79,0.2)]">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
-        <span class="inline-flex items-center justify-center w-8 h-8 border border-gold text-obsidian font-serif text-sm font-semibold shrink-0 bg-[#FFFEFC]">澄</span>
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-gold/60 text-obsidian font-serif text-sm font-semibold shrink-0 bg-gradient-to-br from-[#FFFDF9] to-[#FDEEF3] shadow-sm">澄</span>
         <div class="min-w-0">
           <div class="font-serif font-semibold text-sm sm:text-base tracking-[0.12em] text-obsidian truncate">澄空学院 · 十二澄器</div>
           <div class="text-[9px] tracking-[0.26em] text-gold uppercase hidden sm:block">Exhibition Archive · 2026–2027</div>
@@ -161,12 +215,12 @@
 
       <div class="flex items-center gap-2 shrink-0">
         <button id="togglePetalsBtn" type="button" title="开关氛围花瓣" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] tracking-wide border border-hairline bg-[#FFFEFC]/80 hover:border-gold text-umber hover:text-obsidian transition cursor-pointer">
-          <i data-lucide="sparkles" class="w-3 h-3 text-gold"></i>
-          <span class="hidden sm:inline" id="petalBtnLabel">氛围花瓣</span>
+          <i data-lucide="flower-2" class="w-3.5 h-3.5 text-[#E57A9E]"></i>
+          <span class="hidden sm:inline" id="petalBtnLabel">樱花飘落</span>
         </button>
         <button id="openDataModalBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] tracking-wide border border-hairline bg-[#FFFEFC]/80 hover:border-gold text-obsidian transition cursor-pointer">
           <i data-lucide="sliders-horizontal" class="w-3 h-3"></i>
-          <span>规则 / 部署</span>
+          <span>评选规则</span>
         </button>
       </div>
     </div>
@@ -175,14 +229,20 @@
   <main class="relative z-10 flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-10 space-y-8 sm:space-y-9">
 
     <!-- Editorial Masthead -->
-    <div class="text-center space-y-2.5">
-      <p class="text-[10px] sm:text-[11px] tracking-[0.34em] text-gold uppercase font-medium">
-        Chengkong Academy · Inaugural Selection
-      </p>
-      <h1 class="font-serif text-3xl sm:text-5xl font-bold tracking-[0.1em] text-obsidian">
+    <div class="text-center space-y-3 pt-1">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FFFDF9]/85 border border-[#E59BB2]/40 shadow-[0_2px_12px_-4px_rgba(229,122,158,0.28)]">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#E57A9E]"></span>
+        <span class="text-[10px] sm:text-[11px] tracking-[0.28em] text-[#9A7248] uppercase font-medium">Chengkong Academy · Inaugural Selection</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-[#D4A76A]"></span>
+      </div>
+      <h1 class="font-serif text-3xl sm:text-5xl font-bold tracking-[0.12em] title-ink-gold py-0.5">
         首届「十二澄器」典藏评鉴
       </h1>
-      <div class="gold-rule max-w-xs mx-auto my-3"></div>
+      <div class="flex items-center justify-center gap-3 max-w-xs mx-auto my-2">
+        <div class="gold-rule flex-1"></div>
+        <span class="text-[#E08CA6] text-xs select-none" aria-hidden="true">✦</span>
+        <div class="gold-rule flex-1"></div>
+      </div>
       <p class="text-xs sm:text-sm text-umber max-w-xl mx-auto leading-relaxed">
         由澄空学院群友一人一票共选的十二部 ACGN 代表作。第一阶段提名已由群收集表汇集，现开启决赛投票——每人限投 <strong class="text-obsidian">6 票</strong>，投票于 <strong class="text-obsidian">2027 年元旦</strong> 正式截止。
       </p>
@@ -190,20 +250,21 @@
 
     <!-- Exhibition Cover Hero -->
     <section class="gallery-card overflow-hidden">
-      <div class="relative aspect-[16/9] sm:aspect-[21/8] w-full overflow-hidden bg-ivorySoft">
+      <div class="hero-frame relative aspect-[16/9] sm:aspect-[21/8] w-full overflow-hidden bg-ivorySoft">
         <img
-          src="assets/hero.jpg"
+          src="assets/hero.webp" fetchpriority="high" decoding="async"
           alt="澄空学院天台典藏主视觉"
           class="w-full h-full object-cover object-center transition-transform duration-1000 hover:scale-[1.03]"
         />
         <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(20, 17, 14, 0.86) 0%, rgba(20, 17, 14, 0.28) 52%, rgba(20, 17, 14, 0.08) 100%);"></div>
 
         <div class="absolute top-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2">
-          <span class="px-3 py-1 text-obsidian text-[10px] tracking-[0.2em] uppercase border border-white/60 backdrop-blur-sm" style="background: rgba(255, 254, 252, 0.92);">
+          <span class="px-3.5 py-1 rounded-full text-obsidian text-[10px] tracking-[0.2em] uppercase border border-white/70 backdrop-blur-md shadow-sm font-medium" style="background: rgba(255, 252, 249, 0.9);">
             Stage 02 · Final Voting
           </span>
-          <span id="countdownBadge" class="px-3 py-1 text-[#F0D8A6] text-[11px] tracking-wider border border-[#B08D4F]/60 backdrop-blur-sm font-serif" style="background: rgba(26, 23, 20, 0.88);">
-            距元旦截止 · 计算中…
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[#F6DFB0] text-[11px] tracking-wider border border-[#E5B887]/45 backdrop-blur-md font-serif shadow-sm" style="background: rgba(24, 19, 17, 0.82);">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#F48FB1] pulse-dot shrink-0"></span>
+            <span id="countdownBadge">距元旦截止 · 计算中…</span>
           </span>
         </div>
 
@@ -215,13 +276,13 @@
             </div>
           </div>
           <div class="text-[11px] text-[#F8F4EC]/85 tracking-wide">
-            联机实时计票 · 极速版
+            正式入围名单 · 共 63 部作品
           </div>
         </div>
       </div>
 
       <!-- Architectural Metrics Strip -->
-      <div class="grid grid-cols-3 divide-x divide-hairline bg-[#FFFEFC] border-t border-hairline">
+      <div class="grid grid-cols-3 divide-x divide-[#B08D4F]/15 bg-gradient-to-r from-[#FFFEFC]/95 via-[#FFF9F4]/95 to-[#FFF5F8]/95 border-t border-[#B08D4F]/15">
         <div class="py-4 px-3 text-center">
           <div class="text-[10px] tracking-[0.18em] uppercase text-umber mb-1">入围作品</div>
           <div id="statWorks" class="font-serif text-xl sm:text-2xl font-semibold text-obsidian">0</div>
@@ -242,7 +303,7 @@
       <div class="flex items-end justify-between border-b border-hairline pb-2.5">
         <div>
           <span class="text-[10px] tracking-[0.24em] text-gold uppercase block">Selected Plates</span>
-          <h2 class="font-serif text-lg sm:text-xl font-semibold tracking-wider text-obsidian mt-0.5">典藏名场面 · 视觉画廊</h2>
+          <h2 class="font-serif text-lg sm:text-xl font-semibold tracking-wider text-obsidian mt-0.5"><span class="whitespace-nowrap">典藏名场面 · 视觉画廊</span></h2>
         </div>
         <span class="text-[11px] text-umber">点击画幅鉴赏原图与评语</span>
       </div>
@@ -250,12 +311,12 @@
     </section>
 
     <!-- Refined 2-View Switcher -->
-    <nav aria-label="视图切换" class="flex items-center p-1 bg-[#EFE9DD] border border-hairline max-w-md mx-auto">
-      <button type="button" data-tab="vote" class="tab-btn tab-active flex-1 py-2.5 px-4 text-xs tracking-[0.14em] font-medium flex items-center justify-center gap-2 transition cursor-pointer whitespace-nowrap">
+    <nav aria-label="视图切换" class="flex items-center p-1.5 rounded-2xl bg-[#F3EAE2]/85 backdrop-blur-md border border-[#B08D4F]/25 shadow-inner max-w-md mx-auto">
+      <button type="button" data-tab="vote" class="tab-btn tab-active flex-1 py-2.5 px-4 rounded-xl text-xs tracking-[0.14em] font-medium flex items-center justify-center gap-2 transition cursor-pointer whitespace-nowrap">
         <i data-lucide="check-square" class="w-3.5 h-3.5"></i>
         <span>决赛投票</span>
       </button>
-      <button type="button" data-tab="ranking" class="tab-btn flex-1 py-2.5 px-4 text-xs tracking-[0.14em] font-medium text-umber hover:text-obsidian flex items-center justify-center gap-2 transition cursor-pointer whitespace-nowrap">
+      <button type="button" data-tab="ranking" class="tab-btn flex-1 py-2.5 px-4 rounded-xl text-xs tracking-[0.14em] font-medium text-umber hover:text-obsidian flex items-center justify-center gap-2 transition cursor-pointer whitespace-nowrap">
         <i data-lucide="award" class="w-3.5 h-3.5"></i>
         <span>十二澄器榜</span>
       </button>
@@ -264,7 +325,7 @@
     <!-- ==================== VIEW 1: VOTING ==================== -->
     <section id="view-vote" class="tab-view space-y-6 fade-in">
       <!-- Voter Binding Bar -->
-      <div class="gallery-card p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
+      <div class="gallery-card p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4 relative overflow-hidden"><div class="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[#E58AA8]/65 to-transparent"></div>
         <div class="space-y-1">
           <div class="flex items-center gap-2">
             <span class="w-1.5 h-1.5 bg-gold rotate-45 inline-block"></span>
@@ -277,12 +338,12 @@
         <div class="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
           <div class="relative flex-1 sm:w-48">
             <i data-lucide="user-check" class="w-3.5 h-3.5 text-umber absolute left-3 top-1/2 -translate-y-1/2"></i>
-            <input id="voterIdInput" type="text" inputmode="numeric" maxlength="15" placeholder="输入 QQ 号" class="w-full pl-8 pr-3 py-2 bg-ivory border border-hairline text-xs sm:text-sm focus:outline-none focus:border-gold" />
+            <input id="voterIdInput" type="text" inputmode="numeric" maxlength="15" placeholder="输入 QQ 号" class="input-luxury w-full pl-8 pr-3 py-2 bg-[#FAF5EF] border border-[#B08D4F]/25 text-xs sm:text-sm focus:outline-none" />
           </div>
-          <button type="button" id="bindVoterBtn" class="px-4 py-2 bg-obsidian hover:bg-[#352F29] text-ivory text-xs tracking-widest transition cursor-pointer shrink-0">
+          <button type="button" id="bindVoterBtn" class="px-5 py-2 rounded-xl bg-gradient-to-r from-[#241E1A] to-[#3A2E2A] hover:from-[#382C28] hover:to-[#4B3934] text-ivory text-xs tracking-widest transition cursor-pointer shrink-0 shadow-sm">
             确认
           </button>
-          <div class="px-3.5 py-1.5 border border-hairline bg-ivory text-center shrink-0">
+          <div class="px-3.5 py-1.5 rounded-xl border border-[#E285A2]/35 bg-gradient-to-br from-[#FFFDF9] to-[#FFF2F6] text-center shrink-0">
             <div class="text-[9px] tracking-widest text-umber uppercase">剩余</div>
             <div id="voteRemainingText" class="font-serif text-sm font-semibold text-seal leading-tight">6 / 6</div>
           </div>
@@ -291,30 +352,40 @@
 
       <!-- Filter & Sort Controls -->
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="voteFilterBar">
-          <button type="button" data-filter="ALL" class="vfilter-pill px-3.5 py-1.5 text-[11px] tracking-wider font-medium bg-obsidian text-ivory cursor-pointer whitespace-nowrap">全部</button>
-          <button type="button" data-filter="A" class="vfilter-pill px-3.5 py-1.5 text-[11px] tracking-wider font-medium bg-[#FFFEFC] border border-hairline text-tagAText cursor-pointer whitespace-nowrap">A 动画</button>
-          <button type="button" data-filter="C" class="vfilter-pill px-3.5 py-1.5 text-[11px] tracking-wider font-medium bg-[#FFFEFC] border border-hairline text-tagCText cursor-pointer whitespace-nowrap">C 漫画</button>
-          <button type="button" data-filter="G" class="vfilter-pill px-3.5 py-1.5 text-[11px] tracking-wider font-medium bg-[#FFFEFC] border border-hairline text-tagGText cursor-pointer whitespace-nowrap">G 游戏</button>
-          <button type="button" data-filter="N" class="vfilter-pill px-3.5 py-1.5 text-[11px] tracking-wider font-medium bg-[#FFFEFC] border border-hairline text-tagNText cursor-pointer whitespace-nowrap">N 小说</button>
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5" id="voteFilterBar">
+          <button type="button" data-filter="ALL" class="vfilter-pill px-4 py-1.5 rounded-full text-[11px] tracking-wider font-medium bg-obsidian text-ivory shadow-sm transition cursor-pointer whitespace-nowrap">全部</button>
+          <button type="button" data-filter="A" class="vfilter-pill px-4 py-1.5 rounded-full text-[11px] tracking-wider font-medium bg-[#FFFEFC] border border-hairline hover:border-[#4E7FA8]/50 text-tagAText transition cursor-pointer whitespace-nowrap">A 动画</button>
+          <button type="button" data-filter="C" class="vfilter-pill px-4 py-1.5 rounded-full text-[11px] tracking-wider font-medium bg-[#FFFEFC] border border-hairline hover:border-[#B25C4F]/50 text-tagCText transition cursor-pointer whitespace-nowrap">C 漫画</button>
+          <button type="button" data-filter="G" class="vfilter-pill px-4 py-1.5 rounded-full text-[11px] tracking-wider font-medium bg-[#FFFEFC] border border-hairline hover:border-[#527E64]/50 text-tagGText transition cursor-pointer whitespace-nowrap">G 游戏</button>
+          <button type="button" data-filter="N" class="vfilter-pill px-4 py-1.5 rounded-full text-[11px] tracking-wider font-medium bg-[#FFFEFC] border border-hairline hover:border-[#B08D4F]/50 text-tagNText transition cursor-pointer whitespace-nowrap">N 小说</button>
         </div>
         <div class="flex items-center gap-2 w-full sm:w-auto">
           <div class="relative flex-1 sm:w-44">
             <i data-lucide="search" class="w-3.5 h-3.5 text-umber absolute left-3 top-1/2 -translate-y-1/2"></i>
-            <input id="voteSearch" type="text" placeholder="检索作品名称…" class="w-full pl-8 pr-3 py-1.5 bg-[#FFFEFC] border border-hairline text-xs focus:outline-none focus:border-gold" />
+            <input id="voteSearch" type="text" placeholder="检索作品名称…" class="input-luxury w-full pl-8 pr-3 py-1.5 bg-[#FFFEFC]/95 border border-[#B08D4F]/25 text-xs focus:outline-none" />
           </div>
-          <select id="voteSort" class="px-3 py-1.5 bg-[#FFFEFC] border border-hairline text-xs text-obsidian focus:outline-none cursor-pointer">
+          <select id="voteSort" class="input-luxury px-3 py-1.5 bg-[#FFFEFC]/95 border border-[#B08D4F]/25 text-xs text-obsidian focus:outline-none cursor-pointer">
             <option value="votes">按实时票数</option>
             <option value="noms">按提名热度</option>
             <option value="title">按作品名称</option>
           </select>
+          <div id="voteLayoutToggle" role="group" aria-label="列表布局切换" class="inline-flex items-center p-0.5 rounded-xl bg-[#F3EAE2]/90 border border-[#B08D4F]/25 shrink-0">
+            <button type="button" data-cols="1" title="单列视图" class="vcols-btn px-2.5 py-1 rounded-[10px] text-[11px] tracking-wide font-medium inline-flex items-center gap-1 transition cursor-pointer">
+              <i data-lucide="rows-2" class="w-3.5 h-3.5"></i>
+              <span>单列</span>
+            </button>
+            <button type="button" data-cols="2" title="双列视图" class="vcols-btn px-2.5 py-1 rounded-[10px] text-[11px] tracking-wide font-medium inline-flex items-center gap-1 transition cursor-pointer">
+              <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+              <span>双列</span>
+            </button>
+          </div>
         </div>
       </div>
 
       <div id="voteGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
 
       <div class="text-center pt-4">
-        <button type="button" id="goToRankingBtn" class="px-7 py-3 bg-obsidian hover:bg-[#352F29] text-ivory text-xs tracking-[0.2em] uppercase inline-flex items-center gap-2.5 transition cursor-pointer shadow-sm">
+        <button type="button" id="goToRankingBtn" class="px-8 py-3.5 rounded-full bg-gradient-to-r from-[#211C19] via-[#342925] to-[#211C19] hover:from-[#322723] hover:to-[#3E2F2C] text-ivory text-xs tracking-[0.2em] uppercase inline-flex items-center gap-2.5 transition cursor-pointer shadow-[0_10px_28px_-10px_rgba(26,20,18,0.55)] border border-[#D6B06C]/35">
           <i data-lucide="award" class="w-4 h-4 text-[#E6CE9D]"></i>
           <span>进入实时十二澄器榜单</span>
         </button>
@@ -323,19 +394,22 @@
 
     <!-- ==================== VIEW 2: HALL OF FAME ==================== -->
     <section id="view-ranking" class="tab-view hidden space-y-7 fade-in">
-      <div class="gallery-card p-6 sm:p-7 flex flex-wrap items-center justify-between gap-4 bg-gradient-to-br from-[#FFFEFC] to-[#F5EFE2]">
-        <div class="space-y-1">
-          <span class="text-[10px] tracking-[0.28em] uppercase text-gold font-medium block">Official Hall of Fame</span>
-          <h2 class="font-serif text-2xl sm:text-3xl font-bold tracking-wider text-obsidian">澄空学院 · 首届「十二澄器」</h2>
-          <p class="text-xs sm:text-sm text-umber">依据实时选票动态排列，最终得票前 12 名于元旦封榜加冕。</p>
+      <div class="hof-ceremonial rounded-2xl p-6 sm:p-8 flex flex-wrap items-center justify-between gap-5 text-[#FDF8F2]">
+        <div class="space-y-1.5">
+          <div class="inline-flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#F48FB1]"></span>
+            <span class="text-[10px] tracking-[0.28em] uppercase text-[#E8C88C] font-medium">Official Hall of Fame</span>
+          </div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold tracking-wider text-[#FFFDF9]">澄空学院 · 首届「十二澄器」</h2>
+          <p class="text-xs sm:text-sm text-[#D9CEC3]">依据实时选票动态排列，最终得票前 12 名于元旦封榜加冕。</p>
         </div>
-        <div class="flex flex-wrap gap-2">
-          <button type="button" id="copyAnnouncementBtn" class="inline-flex items-center gap-2 px-4 py-2.5 bg-obsidian hover:bg-[#352F29] text-ivory text-xs tracking-wider transition cursor-pointer">
-            <i data-lucide="copy" class="w-3.5 h-3.5 text-[#E6CE9D]"></i>
+        <div class="flex flex-wrap gap-2.5">
+          <button type="button" id="copyAnnouncementBtn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-gradient-to-r from-[#D4AF6E] to-[#B88F4E] hover:from-[#DFBE82] hover:to-[#C79E5C] text-[#1A1614] font-medium text-xs tracking-wider transition cursor-pointer shadow-sm">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
             <span>复制群公告文案</span>
           </button>
-          <button type="button" id="exportCsvBtn" class="inline-flex items-center gap-2 px-4 py-2.5 bg-[#FFFEFC] border border-hairline hover:border-gold text-obsidian text-xs tracking-wider transition cursor-pointer">
-            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <button type="button" id="exportCsvBtn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/18 border border-white/20 text-[#FDF8F2] text-xs tracking-wider transition cursor-pointer backdrop-blur-sm">
+            <i data-lucide="download" class="w-3.5 h-3.5 text-[#F0D8A6]"></i>
             <span>导出 CSV</span>
           </button>
         </div>
@@ -347,7 +421,7 @@
           <h3 class="font-serif text-sm font-semibold tracking-wider">入围品类构成</h3>
           <span id="catSummaryText" class="text-[11px] text-umber tracking-wide"></span>
         </div>
-        <div id="catBarContainer" class="h-2.5 w-full overflow-hidden flex bg-ivorySoft"></div>
+        <div id="catBarContainer" class="h-3 w-full overflow-hidden flex bg-[#F3E9E2] rounded-full"></div>
         <div id="catLegend" class="flex flex-wrap gap-5 mt-3.5 text-[11px] text-umber tracking-wide"></div>
       </div>
 
@@ -367,7 +441,7 @@
 
   </main>
 
-  <footer class="relative z-10 border-t border-hairline bg-[#F3ECE0]/70 mt-12">
+  <footer class="relative z-10 border-t border-[#B08D4F]/20 bg-[#FFFDF9]/75 backdrop-blur-md mt-14">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 flex flex-wrap items-center justify-between gap-2 text-[11px] text-umber tracking-wide">
       <span>© 2026–2027 澄空学院 · 首届「十二澄器」典藏评鉴</span>
       <span>每人限投 6 票 · 投票截止 2027年1月1日 23:59</span>
@@ -389,8 +463,8 @@
           <i data-lucide="chevron-right" class="w-5 h-5"></i>
         </button>
         <div id="lbCaptionBar" class="hidden absolute bottom-3 left-3 right-3 flex items-center justify-between pointer-events-none">
-          <span id="lbImgCaption" class="px-2.5 py-1 text-[11px] text-[#F8F4EC] backdrop-blur-sm border border-white/15" style="background: rgba(20,17,14,0.72);"></span>
-          <span id="lbImgCounter" class="px-2.5 py-1 text-[11px] font-serif text-[#F0D8A6] backdrop-blur-sm border border-[#B08D4F]/40" style="background: rgba(20,17,14,0.78);"></span>
+          <span id="lbImgCaption" class="px-3 py-1 rounded-full text-[11px] text-[#F8F4EC] backdrop-blur-md border border-white/20" style="background: rgba(20,17,14,0.72);"></span>
+          <span id="lbImgCounter" class="px-3 py-1 rounded-full text-[11px] font-serif text-[#F0D8A6] backdrop-blur-md border border-[#B08D4F]/45" style="background: rgba(20,17,14,0.78);"></span>
         </div>
       </div>
       <div id="lbThumbs" class="hidden px-5 py-2.5 bg-[#F4EFE5] border-t border-hairline flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
@@ -403,7 +477,7 @@
             </div>
             <h3 id="lightboxTitle" class="font-serif text-2xl font-bold text-obsidian tracking-wide"></h3>
           </div>
-          <button type="button" id="lightboxVoteBtn" class="px-5 py-2.5 bg-obsidian hover:bg-[#352F29] text-ivory text-xs tracking-widest inline-flex items-center gap-2 transition cursor-pointer shrink-0">
+          <button type="button" id="lightboxVoteBtn" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#241E1A] to-[#3A2E2A] hover:from-[#382C28] hover:to-[#4B3934] text-ivory text-xs tracking-widest inline-flex items-center gap-2 transition cursor-pointer shrink-0 shadow-sm">
             <i data-lucide="heart" class="w-3.5 h-3.5"></i>
             <span>投出选票</span>
           </button>
@@ -434,15 +508,15 @@
       <form id="voteReasonForm" class="space-y-3.5">
         <div>
           <label for="vrAuthor" class="block text-[11px] text-umber mb-1">你的群昵称（可选，留空显示匿名群U）</label>
-          <input id="vrAuthor" type="text" maxlength="20" placeholder="例如：澄空常驻民" class="w-full px-3 py-2 bg-ivory border border-hairline text-xs sm:text-sm focus:outline-none focus:border-gold" />
+          <input id="vrAuthor" type="text" maxlength="20" placeholder="例如：澄空常驻民" class="input-luxury w-full px-3.5 py-2 bg-[#FAF5EF] border border-[#B08D4F]/25 text-xs sm:text-sm focus:outline-none" />
         </div>
         <div>
           <label for="vrText" class="block text-[11px] text-umber mb-1">投票理由 / 安利评语（可选，将与提名理由一同展示）</label>
-          <textarea id="vrText" rows="3" maxlength="140" placeholder="写下一句打动你的理由、名台词或感受吧～不填也可以直接投" class="w-full px-3 py-2 bg-ivory border border-hairline text-xs sm:text-sm focus:outline-none focus:border-gold resize-none"></textarea>
+          <textarea id="vrText" rows="3" maxlength="140" placeholder="写下一句打动你的理由、名台词或感受吧～不填也可以直接投" class="input-luxury w-full px-3.5 py-2 bg-[#FAF5EF] border border-[#B08D4F]/25 text-xs sm:text-sm focus:outline-none resize-none"></textarea>
         </div>
         <div class="flex items-center justify-end gap-2 pt-1">
-          <button type="button" id="cancelVrBtn" class="px-4 py-2 bg-[#FFFEFC] border border-hairline hover:border-obsidian text-umber text-xs tracking-wider cursor-pointer">取消</button>
-          <button type="submit" id="confirmVrBtn" class="px-5 py-2 bg-obsidian hover:bg-[#352F29] text-ivory text-xs tracking-widest inline-flex items-center gap-1.5 cursor-pointer">
+          <button type="button" id="cancelVrBtn" class="px-4 py-2 rounded-full bg-[#FFFEFC] border border-hairline hover:border-obsidian text-umber text-xs tracking-wider transition cursor-pointer">取消</button>
+          <button type="submit" id="confirmVrBtn" class="px-5 py-2 rounded-full bg-gradient-to-r from-[#C84B5B] to-[#A63D32] hover:opacity-95 text-white text-xs tracking-widest inline-flex items-center gap-1.5 transition cursor-pointer shadow-sm">
             <i data-lucide="check" class="w-3.5 h-3.5 text-[#E6CE9D]"></i>
             <span>确认投票</span>
           </button>
@@ -455,14 +529,14 @@
   <div id="dataModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#14110E]/60 backdrop-blur-sm p-4">
     <div class="gallery-card max-w-lg w-full p-6 max-h-[88vh] overflow-y-auto bg-[#FFFEFC]">
       <div class="flex items-center justify-between border-b border-hairline pb-3 mb-4">
-        <h3 class="font-serif text-lg font-semibold tracking-wider">评选规则与部署说明</h3>
+        <h3 class="font-serif text-lg font-semibold tracking-wider">评选规则与说明</h3>
         <button type="button" id="closeDataModalBtn" class="p-1.5 hover:bg-ivorySoft text-umber cursor-pointer">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
 
       <div class="space-y-4 text-xs sm:text-sm text-obsidian">
-        <div class="p-4 bg-ivory border border-hairline space-y-1.5">
+        <div class="p-4 rounded-xl bg-[#FAF5EF] border border-[#B08D4F]/20 space-y-1.5">
           <div class="font-semibold tracking-wide text-obsidian">本次确认规则</div>
           <p class="text-xs text-umber leading-relaxed">
             · 第一阶段海选提名通过 QQ 群收集表收集（2026年12月25日截止）。<br />
@@ -471,47 +545,80 @@
           </p>
         </div>
 
-        <div class="p-4 bg-ivory border border-hairline space-y-2">
-          <div class="font-semibold tracking-wide text-obsidian">联机上线部署（chengqi-server.zip）</div>
-          <ol class="list-decimal list-inside space-y-1.5 text-xs text-umber leading-relaxed">
-            <li>收集表截止后，把真实入围名单填入压缩包里的 <code class="px-1 bg-ivorySoft">works.json</code>。</li>
-            <li>将 <code class="px-1 bg-ivorySoft">server.py</code>、<code class="px-1 bg-ivorySoft">index.html</code>、<code class="px-1 bg-ivorySoft">works.json</code> 上传 GitHub。</li>
-            <li>在 <strong>Render / Zeabur</strong> 选 Python 3 部署，启动命令填 <code class="px-1 bg-ivorySoft">python3 server.py</code> 即可。</li>
-          </ol>
-        </div>
-
         <div class="flex flex-wrap gap-2 pt-1">
-          <button type="button" id="exportJsonBtn" class="px-3.5 py-2 bg-obsidian text-ivory text-xs tracking-wider cursor-pointer">导出 JSON 备份</button>
-          <button type="button" id="resetDemoBtn" class="px-3.5 py-2 bg-[#FFFEFC] border border-hairline hover:border-gold text-xs tracking-wider cursor-pointer">重置演示票数</button>
+          <button type="button" id="exportJsonBtn" class="px-4 py-2 rounded-full bg-obsidian hover:bg-[#352F29] text-ivory text-xs tracking-wider transition cursor-pointer">导出 JSON 备份</button>
         </div>
       </div>
     </div>
   </div>
 
-  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 bg-obsidian text-ivory text-xs tracking-wider shadow-2xl border border-gold/40 opacity-0 pointer-events-none transition-all duration-300 translate-y-2"></div>
+  <button type="button" id="backToTopBtn" aria-label="回到顶部" class="fixed bottom-6 right-5 z-30 w-10 h-10 rounded-full bg-[#FFFDF9]/90 backdrop-blur-md border border-[#E285A2]/45 hover:border-[#B08D4F] text-obsidian shadow-lg flex items-center justify-center opacity-0 pointer-events-none translate-y-3 cursor-pointer">
+    <i data-lucide="arrow-up" class="w-4 h-4 text-[#B86882]"></i>
+  </button>
+
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-[#1F1A17]/95 backdrop-blur-md text-ivory text-xs tracking-wider shadow-2xl border border-[#E59BB2]/45 opacity-0 pointer-events-none transition-all duration-300 translate-y-2"></div>
 
   <script>
-    const STORAGE_KEY = 'chengqi_luxury_v1';
+    const STORAGE_KEY = 'chengkong_12_chengqi_official_v3';
     const MAX_VOTES = 6;
     const VOTING_DEADLINE = '2027-01-01T23:59:59+08:00';
 
     const WORK_ART_FALLBACK = {
-      w1: 'assets/w1.jpg',
-      w2: 'assets/w2.jpg',
-      w3: 'assets/w3.jpg',
-      w4: 'assets/w4.jpg',
-      w5: 'assets/w5.jpg',
-      w7: 'assets/w7.jpg'
+      c01: 'assets/w1.webp',
+      c02: 'assets/w4.webp',
+      c04: 'assets/w2.webp'
     };
 
-    // Fast local gallery (no blocked overseas image hosts; add more local assets/*.jpg in works.json anytime)
-    const WORK_GALLERY = {
-      w1: [{ url: 'assets/w1.jpg', caption: '樱花坡道 · 经典意象' }],
-      w2: [{ url: 'assets/w2.jpg', caption: '雪夜音乐室 · 经典意象' }],
-      w3: [{ url: 'assets/w3.jpg', caption: '炼成阵与怀表 · 经典意象' }],
-      w4: [{ url: 'assets/w4.jpg', caption: '秋叶原黄昏与辉光管 · 经典意象' }],
-      w5: [{ url: 'assets/w5.jpg', caption: '金色麦田与商队 · 经典意象' }],
-      w7: [{ url: 'assets/w7.jpg', caption: '海拉鲁高地遗迹 · 经典意象' }]
+    const WORK_GALLERY = {};
+    const PAGE_SIZE = 18;
+    let visibleVoteCount = PAGE_SIZE;
+    let loadMoreObserver = null;
+    let voteCols = (() => {
+      try {
+        const saved = localStorage.getItem('chengqi_vote_cols');
+        if (saved === '1' || saved === '2') return Number(saved);
+      } catch (e) {}
+      return window.innerWidth >= 768 ? 2 : 1;
+    })();
+    function syncVoteLayoutUi() {
+      const grid = document.getElementById('voteGrid');
+      if (grid) {
+        grid.className = voteCols === 1
+          ? 'grid grid-cols-1 gap-3.5'
+          : 'grid grid-cols-2 gap-3 sm:gap-4';
+      }
+      document.querySelectorAll('.vcols-btn').forEach(btn => {
+        const active = Number(btn.dataset.cols) === voteCols;
+        btn.classList.toggle('bg-obsidian', active);
+        btn.classList.toggle('text-ivory', active);
+        btn.classList.toggle('shadow-sm', active);
+        btn.classList.toggle('text-umber', !active);
+        btn.classList.toggle('hover:text-obsidian', !active);
+      });
+    }
+
+    // Direct URL helper (shares browser cache across gallery, cards, lightbox & thumbnails with zero proxy failures)
+    function toWebpUrl(rawUrl) {
+      return rawUrl || '';
+    }
+
+    window.__handleImgLoad = function(el) {
+      if (el.naturalWidth > 1) {
+        el.dataset.loaded = '1';
+        el.style.visibility = 'visible';
+      }
+    };
+
+    window.__handleImgError = function(el) {
+      const fb = el.dataset.fallback || '';
+      if (fb && el.src !== fb && el.dataset.fbTried !== '1') {
+        el.dataset.fbTried = '1';
+        el.src = fb;
+        return;
+      }
+      el.dataset.failed = '1';
+      el.style.visibility = 'hidden';
+      el.style.display = 'none';
     };
 
     function getWorkImages(w) {
@@ -522,28 +629,43 @@
       return [];
     }
 
+    // Every slide gets its real src directly (no BLANK_PX / data-lazy-src traps); cards render single cover only
     function buildCarouselHtml(workId, images, title, opts) {
       const showDots = opts && opts.dots;
+      const singleOnly = opts && opts.singleOnly;
+      const highPriority = opts && opts.highPriority;
       const fallback = WORK_ART_FALLBACK[workId] || '';
-      const slides = images.map((img, idx) => `
-        <img
-          src="${escapeHtml(img.url)}"
-          data-fallback="${escapeHtml(fallback)}"
-          onerror="if(this.dataset.fallback && this.src!==this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}"
-          alt="${escapeHtml(title)} - ${escapeHtml(img.caption || '')}"
-          loading="lazy" class="carousel-slide ${idx === 0 ? 'is-active' : ''}"
-          style="object-position: center 22%;"
-        />
-      `).join('');
-      const dots = (showDots && images.length > 1) ? `
+      const wObj = (typeof state !== 'undefined' && state.works) ? state.works.find(x => x.id === workId) : null;
+      const meta = (wObj && CAT_META[wObj.cat]) ? CAT_META[wObj.cat] : CAT_META.A;
+      const badgeBg = `<div class="absolute inset-0 ${meta.bg} flex flex-col items-center justify-center ${meta.text} font-serif"><span class="text-base font-semibold leading-none">${wObj ? wObj.cat : 'A'}</span><span class="text-[9px] tracking-widest mt-1">${meta.short}</span></div>`;
+      const renderList = singleOnly ? images.slice(0, 1) : images;
+      const slides = renderList.map((img, idx) => {
+        const prioAttr = (idx === 0 && highPriority) ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"';
+        return `
+          <img
+            src="${escapeHtml(img.url)}"
+            data-fallback="${escapeHtml(fallback)}"
+            data-loaded="0"
+            referrerpolicy="no-referrer"
+            decoding="async"
+            ${prioAttr}
+            onload="window.__handleImgLoad(this)"
+            onerror="window.__handleImgError(this)"
+            alt=""
+            class="carousel-slide ${idx === 0 ? 'is-active' : ''}"
+            style="object-position: center 22%; visibility: hidden;"
+          />
+        `;
+      }).join('');
+      const dots = (showDots && renderList.length > 1) ? `
         <div class="absolute bottom-2 right-2 z-10 flex items-center gap-1 px-1.5 py-0.5 rounded-full backdrop-blur-sm" style="background: rgba(20,17,14,0.58);">
-          ${images.map((_, idx) => `<span data-dot="${idx}" class="w-1.5 h-1.5 rounded-full transition-all ${idx === 0 ? 'bg-[#F0D8A6] w-3' : 'bg-white/45'}"></span>`).join('')}
+          ${renderList.map((_, idx) => `<span data-dot="${idx}" class="w-1.5 h-1.5 rounded-full transition-all ${idx === 0 ? 'bg-[#F0D8A6] w-3' : 'bg-white/45'}"></span>`).join('')}
         </div>
       ` : '';
-      return `<div class="relative w-full h-full overflow-hidden bg-ivorySoft" data-carousel="${escapeHtml(workId)}" data-count="${images.length}" data-index="0">${slides}${dots}</div>`;
+      return `<div class="relative w-full h-full overflow-hidden bg-ivorySoft" data-carousel="${escapeHtml(workId)}" data-count="${renderList.length}" data-index="0">${badgeBg}${slides}${dots}</div>`;
     }
 
-    const GALLERY_IDS = ['w1', 'w2', 'w3', 'w4', 'w5', 'w7'];
+    const GALLERY_IDS = ['c01', 'c02', 'c03', 'c04', 'c05', 'c08'];
 
     const CAT_META = {
       A: { label: 'A · 动画', short: '动画', bg: 'bg-tagA', text: 'text-tagAText', bar: '#4E7FA8' },
@@ -553,22 +675,1419 @@
     };
 
     const DEMO_WORKS = [
-      { id: 'w1', title: 'CLANNAD', cat: 'A', nominations: 7, votes: 48, reviews: [{ author: '团子大家族', text: '向日葵花海那段看完直接爆哭，永远的人生必看 (ToT)' }] },
-      { id: 'w2', title: '白色相簿2', cat: 'G', nominations: 8, votes: 44, reviews: [{ author: '北原同学', text: '又到了雪花飘落的季节……胃疼归胃疼，但真的神啊！' }] },
-      { id: 'w3', title: '钢之炼金术师', cat: 'C', nominations: 6, votes: 41, reviews: [{ author: '等效交换', text: '剧情严丝合缝，看完再也很难遇到这种神作了' }] },
-      { id: 'w4', title: '命运石之门', cat: 'A', nominations: 6, votes: 39, reviews: [{ author: '凤凰院凶真', text: '前期越日常，后面越头皮发麻，El Psy Kongroo！' }] },
-      { id: 'w5', title: '狼与香辛料', cat: 'N', nominations: 5, votes: 35, reviews: [{ author: '麦狼商队', text: '赫萝与金色麦田，看完就想喝苹果酒 (´∀`)' }] },
-      { id: 'w6', title: '吹响吧！上低音号', cat: 'A', nominations: 5, votes: 33, reviews: [{ author: '宇治大吉山', text: '把青春里的不甘与热血拍到了极致。' }] },
-      { id: 'w7', title: '塞尔达传说：旷野之息', cat: 'G', nominations: 5, votes: 31, reviews: [{ author: '林克先生', text: '海拉鲁的风吹进来那一刻，真的忘记时间了。' }] },
-      { id: 'w8', title: '魔法少女小圆', cat: 'A', nominations: 4, votes: 29, reviews: [{ author: '丘比别说话', text: '三集定律巅峰，结构紧凑到没有一句废话。' }] },
-      { id: 'w9', title: '女神异闻录5 皇家版', cat: 'G', nominations: 4, votes: 27, reviews: [{ author: '怪盗团粉丝', text: '美术UI和BGM天下第一，下班回家就想进宫殿！' }] },
-      { id: 'w10', title: '空洞骑士', cat: 'G', nominations: 4, votes: 25, reviews: [{ author: '小骑士', text: '孤寂又迷人的地下王国，泪水之城的雨声听不腻。' }] },
-      { id: 'w11', title: '我的青春恋爱物语果然有问题', cat: 'N', nominations: 4, votes: 24, reviews: [{ author: '大老师', text: '真物究竟是什么，读完依然会在深夜回味。' }] },
-      { id: 'w12', title: '电锯人（第一部）', cat: 'C', nominations: 4, votes: 22, reviews: [{ author: '玛奇玛的狗', text: '分镜电影感炸裂，又疯又温柔。' }] },
-      { id: 'w13', title: '跃动青春', cat: 'C', nominations: 3, votes: 19, reviews: [{ author: '美津未应援', text: '像春天的风一样治愈，看一眼嘴角就上扬。' }] },
-      { id: 'w14', title: '无职转生', cat: 'N', nominations: 3, votes: 17, reviews: [{ author: '异世界旅人', text: '世界观铺陈扎实，关于成长与和解写得很有分量。' }] },
-      { id: 'w15', title: '紫罗兰永恒花园', cat: 'A', nominations: 3, votes: 16, reviews: [{ author: '自动手记人偶', text: '每一帧都能截成壁纸，第10集谁看谁哭。' }] }
-    ];
+  {
+    "id": "c01",
+    "title": "CLANNAD",
+    "cat": "A",
+    "nominations": 5,
+    "votes": 0,
+    "reviews": [
+      {
+        "author": "鹂",
+        "text": "我是单推人",
+        "source": "nomination"
+      }
+    ],
+    "images": [
+      {
+        "url": "https://i.imgur.com/IaEJKue.jpg",
+        "caption": "After Story · 向日葵花海名场面"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/zh/c/c5/CLANNAD_PC_common_version_cover.jpg?utm_source=zh.wikipedia.org&utm_campaign=index&utm_content=original",
+        "caption": "PC 版经典官方封面"
+      },
+      {
+        "url": "assets/w1.webp",
+        "caption": "樱花坡道 · 意象插画"
+      }
+    ]
+  },
+  {
+    "id": "c02",
+    "title": "命运石之门",
+    "cat": "A",
+    "nominations": 3,
+    "votes": 0,
+    "reviews": [],
+    "images": [
+      {
+        "url": "https://preview.redd.it/on-my-3rd-rewatch-and-this-scene-still-urks-me-v0-zdhai5bxcggg1.jpeg?auto=webp&s=6f0b4fa1f49e745dbb6758ebe78179f10bd16d95",
+        "caption": "黄昏天台 · 动画名场面"
+      },
+      {
+        "url": "https://preview.redd.it/steins-gate-0-updated-key-visual-v0-qe1kv0h1d5m01.jpg?auto=webp&s=a3a007ed1f415c0899654ce269d4ca1a0407155e",
+        "caption": "命运石之门 0 官方主视觉"
+      },
+      {
+        "url": "assets/w4.webp",
+        "caption": "秋叶原黄昏与辉光管 · 意象插画"
+      }
+    ]
+  },
+  {
+    "id": "c03",
+    "title": "ATRI -My Dear Moments-",
+    "cat": "G",
+    "nominations": 3,
+    "votes": 0,
+    "reviews": [
+      {
+        "author": "冷漠的笔史",
+        "text": "有ATRI就最好啦",
+        "source": "nomination"
+      }
+    ],
+    "images": [
+      {
+        "url": "https://i.redd.it/1z9fh8k3duw61.png",
+        "caption": "ATRI · 海底与晴空名场面"
+      },
+      {
+        "url": "https://i.redd.it/27htl46f418d1.jpg",
+        "caption": "草地与青鸟 · 经典事件 CG"
+      },
+      {
+        "url": "https://a.storyblok.com/f/178900/750x1060/78a68f3112/atri_key_visual.jpg/m/filters:quality(95)format(webp)",
+        "caption": "动画官方主视觉"
+      }
+    ]
+  },
+  {
+    "id": "c04",
+    "title": "白色相簿2",
+    "cat": "G",
+    "nominations": 2,
+    "votes": 0,
+    "reviews": [],
+    "images": [
+      {
+        "url": "https://thevaultpublication.com/wp-content/uploads/2014/10/white-album-2-1-real.png",
+        "caption": "冬日飞雪 · 动画名场面"
+      },
+      {
+        "url": "https://mediaproxy.tvtropes.org/width/1200/https://static.tvtropes.org/pmwiki/pub/images/white_album_2_extended.jpg",
+        "caption": "Extended Edition 官方封面"
+      },
+      {
+        "url": "assets/w2.webp",
+        "caption": "雪夜音乐室 · 意象插画"
+      }
+    ]
+  },
+  {
+    "id": "c05",
+    "title": "86 -不存在的战区-",
+    "cat": "A",
+    "nominations": 2,
+    "votes": 0,
+    "reviews": [
+      {
+        "author": "碾压的安达犬",
+        "text": "TV动画绝对的T0制作，音乐演出全部完美，叙事结构留白也富有诗意。",
+        "source": "nomination"
+      }
+    ],
+    "images": [
+      {
+        "url": "https://i.redd.it/lm29lnvoszm81.jpg",
+        "caption": "86 -不存在的战区- 动画名场面"
+      },
+      {
+        "url": "https://a.storyblok.com/f/178900/1920x1080/01a1fef988/9fb7fbbf50593b7b9423844dbbbc65701633349868_main.jpg/m/filters:quality(95)format(webp)",
+        "caption": "第二季片头动画名场面"
+      },
+      {
+        "url": "https://preview.redd.it/86-key-visual-starts-april-2021-v0-631t25sa2q661.jpg?auto=webp&s=c7d55c24ff715b006abd90b5b007772398494638",
+        "caption": "官方主视觉"
+      }
+    ]
+  },
+  {
+    "id": "c06",
+    "title": "我的青春恋爱物语果然有问题",
+    "cat": "N",
+    "nominations": 2,
+    "votes": 0,
+    "reviews": [],
+    "images": [
+      {
+        "url": "https://www.1999.co.jp/itbig32/10326559a.jpg",
+        "caption": "官方插画视觉"
+      },
+      {
+        "url": "https://yahalloing.home.blog/wp-content/uploads/2021/04/oregairu2-9-15-1.png",
+        "caption": "侍奉部三人 · 动画剧照"
+      },
+      {
+        "url": "https://images7.alphacoders.com/770/thumb-1920-770823.jpg",
+        "caption": "黄昏部室 · 经典插画"
+      }
+    ]
+  },
+  {
+    "id": "c07",
+    "title": "Limelight Lemonade Jam",
+    "cat": "G",
+    "nominations": 2,
+    "votes": 0,
+    "reviews": [
+      {
+        "author": "冷漠的笔史",
+        "text": "隐杏珠羞涩告白最好了，这才是青涩嘛",
+        "source": "nomination"
+      }
+    ],
+    "images": [
+      {
+        "url": "https://i.redd.it/lan92joteirf1.png",
+        "caption": "柚子社新作官方视觉"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/zh/f/f4/LimeLight_Lemonade_Jam.jpg?utm_source=zh.wikipedia.org&utm_campaign=index&utm_content=original",
+        "caption": "乐队主题主视觉"
+      },
+      {
+        "url": "https://img.amiami.com/images/product/main/262/MED-CD2-50098.jpg",
+        "caption": "角色音乐专辑封面"
+      }
+    ]
+  },
+  {
+    "id": "c08",
+    "title": "夏日口袋（Summer Pockets）",
+    "cat": "G",
+    "nominations": 2,
+    "votes": 0,
+    "reviews": [],
+    "images": [
+      {
+        "url": "https://p2.bahamut.com.tw/B/2KU/18/e8985beea71a36b248d752b372103bi5.JPG",
+        "caption": "鸟白岛的夏日晴空 · 官方 CG"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/en/1/17/Summer_Pockets_game_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+        "caption": "Summer Pockets 游戏封面"
+      },
+      {
+        "url": "https://external-preview.redd.it/summer-pockets-anime-key-visual-v0-WDmzeiPBlJg8fv_fKXHzmtcjwS6vpsBGOvmwT7SFbI0.jpeg?auto=webp&s=f29fb9eb88944fb89e8c8460a46510e0ad3d1528",
+        "caption": "动画官方主视觉"
+      }
+    ]
+  },
+  {
+    "id": "c09",
+    "title": "纸上的魔法使",
+    "cat": "G",
+    "nominations": 2,
+    "votes": 0,
+    "reviews": [
+      {
+        "author": "CTYSK",
+        "text": "作为我高中推的为数不多的悬疑类gal，给我留下深刻印象",
+        "source": "nomination"
+      }
+    ],
+    "images": [
+      {
+        "url": "https://static.zerochan.net/Kami.no.Ue.no.Mahoutsukai.full.1814293.jpg",
+        "caption": "纸上的魔法使 · 官方插画"
+      },
+      {
+        "url": "https://s1.zerochan.net/Kami.no.Ue.no.Mahoutsukai.600.1814095.jpg",
+        "caption": "游戏事件 CG"
+      },
+      {
+        "url": "https://media.karousell.com/media/photos/products/2017/12/18/visual_novel_kami_no_ue_no_mahoutsukai_kamimaho_uguisu_kagura_limited_edition_1513578152_3b3bb8bc0",
+        "caption": "限定版官方封面"
+      }
+    ]
+  },
+  {
+    "id": "c10",
+    "title": "柑橘味香气",
+    "cat": "C",
+    "nominations": 2,
+    "votes": 0,
+    "reviews": [
+      {
+        "author": "锑中毒的河豚",
+        "text": "不必多说，很多河豚的启蒙作",
+        "source": "nomination"
+      }
+    ],
+    "images": [
+      {
+        "url": "https://static.wikia.nocookie.net/citrus/images/9/97/Citrus_anime_poster_2.jpg/revision/latest?cb=20200818093709",
+        "caption": "Citrus 官方海报"
+      },
+      {
+        "url": "https://i0.wp.com/anitrendz.net/news/wp-content/uploads/2018/02/DTG1jSPV4AAj17_.jpg?resize=696%2C392&ssl=1",
+        "caption": "柚子与芽衣 · 动画剧照"
+      },
+      {
+        "url": "https://images.penguinrandomhouse.com/cover/9781642756883",
+        "caption": "Citrus+ 漫画单行本封面"
+      }
+    ]
+  },
+  {
+    "id": "c11",
+    "title": "进击的巨人",
+    "cat": "C",
+    "nominations": 2,
+    "votes": 0,
+    "reviews": [],
+    "images": [
+      {
+        "url": "https://shingeki.tv/final/img/home/visual_01.jpg",
+        "caption": "最终季官方主视觉"
+      },
+      {
+        "url": "https://img.buzzfeed.com/buzzfeed-static/static/2023-03/10/12/asset/d1bc84dacf70/sub-buzz-546-1678451040-1.jpg?downsize=900:*&output-format=auto&output-quality=auto",
+        "caption": "献出心脏 · 最终季名场面"
+      },
+      {
+        "url": "http://www.yourdecoration.co.uk/cdn/shop/files/gbeye-fp3463-attack-on-titan-key-art-poster-61x91-5cm_729e0aad-0634-41a3-9b87-ac802f67e75d.jpg?v=1767620867",
+        "caption": "第一季经典海报"
+      }
+    ]
+  },
+  {
+    "id": "c12",
+    "title": "Angel Beats!（天使的心跳）",
+    "cat": "A",
+    "nominations": 2,
+    "votes": 0,
+    "reviews": [],
+    "images": [
+      {
+        "url": "https://c4.wallpaperflare.com/wallpaper/884/934/390/piano-tachibana-kanade-angel-beats-wallpaper-preview.jpg",
+        "caption": "立华奏与钢琴 · 经典画面"
+      },
+      {
+        "url": "https://i.redd.it/z7jkodvrk7ea1.jpg",
+        "caption": "夜空羽翼 · 动画名场面"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/en/a/a5/Angel_Beats%21_DVD_Complete_Collection_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+        "caption": "官方主视觉"
+      }
+    ]
+  },
+  {
+    "id": "c13",
+    "title": "白色相簿",
+    "cat": "G",
+    "nominations": 1,
+    "votes": 0,
+    "reviews": [],
+    "images": [
+      {
+        "url": "https://static.wikia.nocookie.net/aquaplus/images/f/f8/White_Album.jpg/revision/latest?cb=20210802082647",
+        "caption": "白色相簿 官方视觉"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/en/8/86/WhiteAlbum-Leaf.gif?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+        "caption": "Leaf 原版封面"
+      },
+      {
+        "url": "https://s1.zerochan.net/Morikawa.Yuki.600.791949.jpg",
+        "caption": "动画剧照"
+      }
+    ]
+  },
+  {
+    "id": "c14",
+    "title": "少女领域",
+    "cat": "G",
+    "nominations": 1,
+    "votes": 0,
+    "reviews": [],
+    "images": [
+      {
+        "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2153330/capsule_616x353.jpg?t=1782463474",
+        "caption": "少女领域 Steam 官方封面"
+      }
+    ]
+  },
+  {
+    "id": "c15",
+    "title": "安达与岛村",
+    "cat": "N",
+    "nominations": 1,
+    "votes": 0,
+    "reviews": [
+      {
+        "author": "碾压的安达犬",
+        "text": "纯爱百合经典之作，每一个宇宙每一个世界线的二人都会相遇的浪漫。",
+        "source": "nomination"
+      }
+    ],
+    "images": [
+      {
+        "url": "https://static.wikia.nocookie.net/adachi-to-shimamura/images/3/3b/Anime_Key_Visual.png/revision/latest?cb=20200910133206",
+        "caption": "安达与岛村 官方主视觉"
+      },
+      {
+        "url": "https://i.redd.it/ztopablxk3741.png",
+        "caption": "夕阳归途 · 先导视觉图"
+      },
+      {
+        "url": "https://s2.eslite.com/unsafe/fit-in/x900/s.eslite.com/upload/product_ean/9798893731286/o/9798893731286.jpg",
+        "caption": "轻小说 99.9 卷封面"
+      }
+    ]
+  },
+  {
+    "id": "c16",
+    "title": "迷生教",
+    "cat": "N",
+    "nominations": 1,
+    "votes": 0,
+    "reviews": [
+      {
+        "author": "碾压的安达犬",
+        "text": "入间人间背德代表作品。细腻挣扎的感情刻画，甚至还有母女之间的冲突，甚至是凛对她母亲向树老师的吃醋也是极其美味的",
+        "source": "nomination"
+      }
+    ],
+    "images": [
+      {
+        "url": "https://img.nga.cn/attachments/mon_202409/10/-9lddQ2u-fwlkZcT3cSk1-sg.jpg",
+        "caption": "电击文库轻小说官方封面"
+      }
+    ]
+  },
+  {
+    "id": "c17",
+    "title": "轮舞曲duo",
+    "cat": "G",
+    "nominations": 1,
+    "votes": 0,
+    "reviews": [],
+    "images": []
+  },
+  {
+    "id": "c18",
+    "title": "美好的每一天（素晴日）",
+    "cat": "G",
+    "nominations": 1,
+    "votes": 0,
+    "reviews": [],
+    "images": [
+      {
+        "url": "https://i.kickstarter.com/assets/017/486/612/769f48fffb036a2ae2a4c41836ea6858_original.jpg?anim=false&fit=cover&gravity=auto&height=873&origin=ugc&q=92&v=1499914261&width=1552&sig=chY2HcndkyZUI55t22bbyfYbaQRJuKgscs2QddDVBWQ%3D",
+        "caption": "美好的每一天 官方视觉"
+      },
+      {
+        "url": "https://i.redd.it/d0sibuqjhrk91.jpg",
+        "caption": "天台与晴空 · 经典 CG"
+      },
+      {
+        "url": "https://static.wikia.nocookie.net/subarashiki-hibi/images/0/0b/Down_the_Rabbit_Hole_II.png/revision/latest?cb=20201119172723",
+        "caption": "Down the Rabbit-Hole · 事件 CG"
+      }
+    ]
+  },
+  {
+    "id": "c19",
+    "title": "青空下的加缪",
+    "cat": "G",
+    "nominations": 1,
+    "votes": 0,
+    "reviews": [],
+    "images": [
+      {
+        "url": "https://steamuserimages-a.akamaihd.net/ugc/753718226911696530/F4C4604CA1735541836642F91B67F30CE224BD12/",
+        "caption": "青空下的加缪 视觉图"
+      },
+      {
+        "url": "https://image.kungal.iloveren.link/c6/6e/c66e2247009377d797f9b31ef9d066ca301ae2136515e1aeb63012e2d45765f0.webp",
+        "caption": "列车上的二人 · 官方封面"
+      },
+      {
+        "url": "https://live.staticflickr.com/65535/54555792660_876a3fcf41_c.jpg",
+        "caption": "角色设定与 CG"
+      }
+    ]
+  },
+  {
+    "id": "c20",
+    "title": "败犬女主太多了！",
+    "cat": "A",
+    "nominations": 1,
+    "votes": 0,
+    "reviews": [],
+    "images": [
+      {
+        "url": "https://external-preview.redd.it/too-many-losing-heroines-new-key-visual-v0-NXtW1LJmRcQsjYullGasBj0D_SCClWBKx1NElakAd_A.jpeg?auto=webp&s=a964d385617d4e8bdcc171f7821505b465a215e2",
+        "caption": "败犬女主太多了！官方主视觉"
+      },
+      {
+        "url": "https://a.storyblok.com/f/178900/1200x675/16ca0fc111/too-many-losing-heroines.png/m/1200x0/filters:quality(95)format(webp)",
+        "caption": "楼梯间的午饭 · 动画名场面"
+      },
+      {
+        "url": "https://static.wikia.nocookie.net/makeine/images/9/90/YanamiAnna_LN_Profile.png/revision/latest?cb=20240329140729",
+        "caption": "八奈见杏菜 · 官方立绘"
+      }
+    ]
+  },
+  {
+    "id": "c21",
+    "title": "为美好的世界献上祝福！",
+    "cat": "A",
+    "nominations": 1,
+    "votes": 0,
+    "reviews": [],
+    "images": [
+      {
+        "url": "https://a.storyblok.com/f/178900/1500x2126/ff4189e03c/konosuba.jpg/m/filters:quality(95)format(webp)",
+        "caption": "为美好的世界献上祝福！主视觉"
+      },
+      {
+        "url": "https://a.storyblok.com/f/178900/750x422/986f853a0e/konosuba_gods_blessing_on_this_wonderful_world3_bonus_stage_header.jpg/m/filters:quality(95)format(webp)",
+        "caption": "和真与阿库娅 · 动画剧照"
+      },
+      {
+        "url": "https://i.ebayimg.com/images/g/D3kAAOSwVJVjEnEI/s-l1200.jpg",
+        "caption": "三人组官方视觉"
+      }
+    ]
+  },
+  {
+    "id": "c22",
+    "title": "无职转生",
+    "cat": "N",
+    "nominations": 1,
+    "votes": 0,
+    "reviews": [],
+    "images": [
+      {
+        "url": "https://preview.redd.it/mushoku-tenseis-new-key-visual-the-anime-will-air-in-early-v0-n5zei8r95t551.jpg?auto=webp&s=d55d4f8a2d1e27280d9b6d70e88a1e80b72796ff",
+        "caption": "无职转生 第一季主视觉"
+      },
+      {
+        "url": "https://preview.redd.it/mushoku-tensei-isekai-ittara-honki-dasu-hit-the-spot-with-v0-td57tx6gxkk61.jpg?width=2251&format=pjpg&auto=webp&s=311967cfe17616cb889f2db092fdcd11968f2cb4",
+        "caption": "原野与冒险 · 官方宣传画"
+      },
+      {
+        "url": "https://a.storyblok.com/f/178900/1064x1596/fb327f6af0/mushoku-tensei-season-2-key-visual.png/m/filters:quality(95)format(webp)",
+        "caption": "第二季魔法大学篇主视觉"
+      }
+    ]
+  },
+  {
+    "id": "c23",
+    "title": "拔作岛",
+    "cat": "G",
+    "nominations": 1,
+    "votes": 0,
+    "reviews": [],
+    "images": [
+      {
+        "url": "https://s.pacn.ws/1/p/1ew/nukitashi-the-animation-visual-fan-book-what-should-girls-do-wit-916009.2.jpg?v=tf249a",
+        "caption": "拔作岛 官方视觉"
+      },
+      {
+        "url": "https://external-preview.redd.it/nukitashi-the-animation-key-visual-v0--W1vc8MigOyuNLJonKffk5j1XkfPCDWscahVEMP9Qjk.jpg?auto=webp&s=344378efa0de516a741aa06e28d1c19e033e4780",
+        "caption": "动画版主视觉"
+      },
+      {
+        "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2399220/ss_334e3ed5cc29847d92fd8fcd08944197b5a456bf.jpg",
+        "caption": "Steam 游戏画面"
+      }
+    ]
+  },
+  {
+    "id": "c24",
+    "title": "炽焰天穹",
+    "cat": "G",
+    "nominations": 1,
+    "votes": 0,
+    "reviews": [],
+    "images": [
+      {
+        "url": "https://p2.bahamut.com.tw/B/2KU/74/646a4d99e17d53628dd67ad9861f8vy5.PNG?v=1644469457567",
+        "caption": "Heaven Burns Red 官方主视觉"
+      },
+      {
+        "url": "https://tw.heaven-burns-red.com/assets/images/common/character/30g/kv_thumb.jpg?63874127",
+        "caption": "30G 部队主视觉"
+      },
+      {
+        "url": "https://tw.heaven-burns-red.com/assets/images/common/character/31a/img_stand_01.png",
+        "caption": "茅森月歌 · 官方立绘"
+      }
+    ]
+  },
+  {
+    "id": "c25",
+    "title": "男娘恋爱物语",
+    "cat": "G",
+    "nominations": 1,
+    "votes": 0,
+    "reviews": [],
+    "images": []
+  },
+  {
+    "id": "c26",
+    "title": "夏色四叶草",
+    "cat": "G",
+    "nominations": 1,
+    "votes": 0,
+    "reviews": [],
+    "images": []
+  },
+  {
+    "id": "c27",
+    "title": "星空列车与白的旅行",
+    "cat": "G",
+    "nominations": 1,
+    "votes": 0,
+    "reviews": [],
+    "images": [
+      {
+        "url": "https://s.pacn.ws/1/p/1cu/hoshizora-tetsudou-to-shiro-no-tabi-limited-edition-879197.5.jpg?v=szqcw4&width=1034",
+        "caption": "星空列车与白的旅行 封面"
+      },
+      {
+        "url": "https://s.pacn.ws/1/p/1cu/hoshizora-tetsudou-to-shiro-no-tabi-879193.3.jpg?v=szqc0d&width=1500",
+        "caption": "列车车厢 · 游戏事件 CG"
+      },
+      {
+        "url": "https://resize.cdn.otakumode.com/ex/972.1457/shop/product/dd457ed64eb446f1b2518b61557c333a.jpg",
+        "caption": "诺娃 · 角色手办视觉"
+      }
+    ]
+  },
+  {
+    "id": "c28",
+    "title": "天津罪",
+    "cat": "G",
+    "nominations": 1,
+    "votes": 0,
+    "reviews": [],
+    "images": [
+      {
+        "url": "https://sekaiproject.com/wp-content/uploads/2022/07/Amatsutsumi-Cover.png",
+        "caption": "天津罪 官方封面"
+      },
+      {
+        "url": "https://sekaiproject.com/wp-content/uploads/2022/07/004.png",
+        "caption": "月下和服 · 游戏 CG"
+      },
+      {
+        "url": "https://static.zerochan.net/Amatsutsumi.full.2026306.jpg",
+        "caption": "Purple Software 事件 CG"
+      }
+    ]
+  },
+  {
+    "id": "c29",
+    "title": "RWBY",
+    "cat": "A",
+    "nominations": 1,
+    "votes": 0,
+    "reviews": [
+      {
+        "author": "锑中毒的河豚",
+        "text": "变形武器，炫酷打戏，最好的四人小队",
+        "source": "nomination"
+      }
+    ],
+    "images": [
+      {
+        "url": "https://shop.viz.com/cdn/shop/files/KA.png?v=1726856769&width=900",
+        "caption": "RWBY 第一季四人小队主视觉"
+      },
+      {
+        "url": "https://i.redd.it/bhhs3r32sspb1.jpg",
+        "caption": "经典燃向打戏名场面"
+      },
+      {
+        "url": "https://static.wikia.nocookie.net/rwby/images/9/94/Official_artwork_of_Team_RWBY_and_Team_JNPR_for_RWBY_Deckbuilding_game.jpg/revision/latest/scale-to-width-down/250?cb=20190221023353",
+        "caption": "RWBY & JNPR 官方插画"
+      }
+    ]
+  },
+  {
+    "id": "c30",
+    "title": "壳中少女三部曲",
+    "cat": "A",
+    "nominations": 1,
+    "votes": 0,
+    "reviews": [
+      {
+        "author": "锑中毒的河豚",
+        "text": "赛博朋克暴力美学，冲方丁代表作",
+        "source": "nomination"
+      }
+    ],
+    "images": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/en/9/98/MardockScramble1.jpeg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+        "caption": "壳中少女 压缩 · 剧场版海报"
+      },
+      {
+        "url": "https://mageinabarrel.com/wp-content/uploads/2016/12/mardock-scramble-rune-and-oeufcoque.jpg?w=665",
+        "caption": "露恩·芭洛特与乌夫库克"
+      },
+      {
+        "url": "https://i.ebayimg.com/images/g/u~QAAeSwYc1pxod1/s-l1200.jpg",
+        "caption": "马杜克市 · 官方海报"
+      }
+    ]
+  },
+  {
+    "id": "c31",
+    "title": "Harmony（和谐）",
+    "cat": "N",
+    "nominations": 1,
+    "votes": 0,
+    "reviews": [
+      {
+        "author": "锑中毒的河豚",
+        "text": "菲利普·K·迪克奖特别奖获奖作品，伊藤计划生前最后一部完整写完的小说，反乌托邦科幻风味女同，动画主题曲由egoist献唱",
+        "source": "nomination"
+      }
+    ],
+    "images": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/en/c/c2/Harmony_%282015_film%29_poster.jpeg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+        "caption": "Harmony 剧场版海报"
+      },
+      {
+        "url": "https://m.media-amazon.com/images/S/pv-target-images/93c037adf7f9c180a6308dd660c0017531444c3a274534ec7cc8747fc27f04ee.jpg",
+        "caption": "雾慧敦与御冷弥迦 · 官方视觉"
+      },
+      {
+        "url": "http://blog.alltheanime.com/wp-content/uploads/2016/08/1532827485416522926.jpg",
+        "caption": "动画剧照"
+      }
+    ]
+  },
+  {
+    "id": "c32",
+    "title": "BanG Dream!",
+    "cat": "A",
+    "nominations": 1,
+    "votes": 0,
+    "reviews": [
+      {
+        "author": "锑中毒的河豚",
+        "text": "几乎最火的2.5次元企划，krkrdkdk!",
+        "source": "nomination"
+      }
+    ],
+    "images": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/en/d/d8/BanG_Dream%21_It%27s_MyGO%21%21%21%21%21_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+        "caption": "BanG Dream! It's MyGO!!!!! 海报"
+      },
+      {
+        "url": "https://truth.bahamut.com.tw/artwork/202612/7e5be2c3f747273f83f7469508b1f55e.JPG",
+        "caption": "MyGO!!!!! // Ave Mujica 主视觉"
+      },
+      {
+        "url": "https://a.storyblok.com/f/178900/960x540/2096d9891b/bang_dream_its_mygo_rana_hero.jpg/m/filters:quality(95)format(webp)",
+        "caption": "要乐奈 · 动画剧照"
+      }
+    ]
+  },
+  {
+    "id": "c33",
+    "title": "缘之空",
+    "cat": "G",
+    "nominations": 1,
+    "votes": 0,
+    "reviews": [
+      {
+        "author": "GGboy",
+        "text": "怀了的话打掉不就好了",
+        "source": "nomination"
+      }
+    ],
+    "images": [
+      {
+        "url": "https://a.storyblok.com/f/178900/640x853/56a9ae240e/4f154697057ae8aeb3e20d7cf12451311442445431_full.jpg/m/640x853",
+        "caption": "缘之空 官方主视觉"
+      },
+      {
+        "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2981340/ss_dc57a00e25bd18dcc597a5283588fb2cb55c8ed3.1920x1080.jpg?t=1752472677",
+        "caption": "前往奥木染的电车 · 游戏画面"
+      },
+      {
+        "url": "https://livewallpapers4free.com/wp-content/uploads/2024/06/hithloos8dpwdgo7.mp4_thumbnail.jpg",
+        "caption": "乡间黄昏空镜"
+      }
+    ]
+  },
+  {
+    "id": "c34",
+    "title": "千恋*万花",
+    "cat": "G",
+    "nominations": 1,
+    "votes": 0,
+    "reviews": [
+      {
+        "author": "GGboy",
+        "text": "你笑我云串子 我笑你没有千恋万花安装包",
+        "source": "nomination"
+      }
+    ],
+    "images": [
+      {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1144400/page_bg_raw.jpg?t=1752128014",
+        "caption": "千恋*万花 官方背景图"
+      },
+      {
+        "url": "https://static.zerochan.net/Murasame.%28Senren.%EF%BC%8A.Banka%29.full.2063422.jpg",
+        "caption": "丛雨 · 柚子社官方 CG"
+      },
+      {
+        "url": "https://www.gematsu.com/wp-content/uploads/2022/04/Senren-Banka-Switch_04-27-22.jpg",
+        "caption": "朝武芳乃 · 官方宣传图"
+      }
+    ]
+  },
+  {
+    "id": "c35",
+    "title": "JOJO的奇妙冒险 第七部 飙马野郎",
+    "cat": "C",
+    "nominations": 1,
+    "votes": 0,
+    "reviews": [
+      {
+        "author": "GGboy",
+        "text": "系列集大成之作 黄金回旋智斗拉满 战斗张力十足",
+        "source": "nomination"
+      }
+    ],
+    "images": [
+      {
+        "url": "https://d28hgpri8am2if.cloudfront.net/book_images/onix/cvr9781974766260/jojos-bizarre-adventure-part-7-steel-ball-run-vol-11-9781974766260_hr.jpg",
+        "caption": "Steel Ball Run 单行本封面"
+      },
+      {
+        "url": "https://d28hgpri8am2if.cloudfront.net/book_images/onix/cvr9781974752546/jojos-bizarre-adventure-part-7-steel-ball-run-vol-1-9781974752546_hr.jpg",
+        "caption": "杰洛·齐贝林 · 第一卷封面"
+      },
+      {
+        "url": "https://i.ebayimg.com/images/g/vsgAAeSwwTFoxaif/s-l1200.png",
+        "caption": "乔尼与杰洛 · 荒木飞吕彦彩页"
+      }
+    ]
+  },
+  {
+    "id": "c36",
+    "title": "秒速五厘米",
+    "cat": "N",
+    "nominations": 1,
+    "votes": 0,
+    "reviews": [
+      {
+        "author": "GGboy",
+        "text": "新海诚说 樱花落下的速度是每秒五厘米 于是他们在樱花飞舞的季节相恋又错过",
+        "source": "nomination"
+      }
+    ],
+    "images": [
+      {
+        "url": "https://miro.medium.com/v2/resize:fit:1200/1*O30TtvtFDEdjLt6BzHTgow.jpeg",
+        "caption": "秒速五厘米 经典剧照"
+      },
+      {
+        "url": "https://images5.alphacoders.com/834/834342.jpg",
+        "caption": "樱花树下的约定"
+      },
+      {
+        "url": "https://external-preview.redd.it/5-centimeters-per-second-train-scene-v0-3fl3Hrb4HUH5kyzRiQEdLnpoeP77vVB5vV75z7o-oaI.png?format=pjpg&auto=webp&s=3027f2a1b9f9afabff4bb4c4f4f299a59eb20129",
+        "caption": "铁道口擦肩 · 经典名场面"
+      }
+    ]
+  },
+  {
+    "id": "c37",
+    "title": "重生萝莉岛",
+    "cat": "G",
+    "nominations": 1,
+    "votes": 0,
+    "reviews": [
+      {
+        "author": "GGboy",
+        "text": "萝莉控必玩神作 每个榜单都有它！",
+        "source": "nomination"
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "c38",
+    "title": "彼方的她 - Aliya",
+    "cat": "G",
+    "nominations": 1,
+    "votes": 0,
+    "reviews": [
+      {
+        "author": "冷漠的笔史",
+        "text": "沉浸式体验喵，和1000年之后的Aliya一起探险喵",
+        "source": "nomination"
+      }
+    ],
+    "images": [
+      {
+        "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2704110/8c6846acc4e02ec304ee1dc240772a985a55ffcf/header.jpg?t=1784097102",
+        "caption": "彼方的她 - Aliya Steam 封面"
+      },
+      {
+        "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2704110/ss_249acb5ec3fdce506374786e6846dd022a582803.jpg",
+        "caption": "Astral Sunset · 官方插画"
+      },
+      {
+        "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2704110/ss_68f83ef61fffe85c02968d4a186886c2fa508ae0.jpg",
+        "caption": "跨越千年的电波 · 官方视觉"
+      }
+    ]
+  },
+  {
+    "id": "c39",
+    "title": "末日后酒店",
+    "cat": "A",
+    "nominations": 1,
+    "votes": 0,
+    "reviews": [
+      {
+        "author": "冷漠的笔史",
+        "text": "小众宝藏治愈番",
+        "source": "nomination"
+      }
+    ],
+    "images": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/en/3/38/Apocalypse_Hotel_key_visual.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+        "caption": "末日后酒店 官方主视觉"
+      },
+      {
+        "url": "https://scrmbl.imgix.net/posts-images/2025/12/apocalypse-hotel-yachiyo-riding-on-horse.jpg",
+        "caption": "星空下的八千代 · 动画剧照"
+      },
+      {
+        "url": "https://us.oricon-group.com/upimg/detail/4000/4977/img660/Apocalypse-Hotel-EP11%20(3).jpg",
+        "caption": "静谧午后 · 第11话先行图"
+      }
+    ]
+  },
+  {
+    "id": "c40",
+    "title": "底特律：化身为人",
+    "cat": "G",
+    "nominations": 1,
+    "votes": 0,
+    "reviews": [
+      {
+        "author": "冷漠的笔史",
+        "text": "人性深度探讨，第一个玩进去的纯剧情游戏",
+        "source": "nomination"
+      }
+    ],
+    "images": [
+      {
+        "url": "https://static.wikia.nocookie.net/detroit-become-human/images/9/9c/Detroit_Become_Human_Japanese_Cover_Art.jpg/revision/latest?cb=20200205073953",
+        "caption": "底特律：化身为人 官方封面"
+      },
+      {
+        "url": "https://preview.redd.it/wouldnt-it-have-been-cool-if-connor-markus-and-kara-all-had-v0-dj20kfbnr4ac1.jpeg?auto=webp&s=6f21dbaeea90d120c8cf55417e5d983dee5c0a2a",
+        "caption": "康纳、马库斯与卡拉"
+      },
+      {
+        "url": "https://www.quanticdream.com/en/download-media-file?filedata=947",
+        "caption": "模控生命大厦 · 官方游戏截图"
+      }
+    ]
+  },
+  {
+    "id": "c41",
+    "title": "葬送的芙莉莲",
+    "cat": "C",
+    "nominations": 1,
+    "votes": 0,
+    "reviews": [],
+    "images": [
+      {
+        "url": "https://external-preview.redd.it/frieren-beyond-journeys-end-new-key-visual-v0-qXn_hE_r5Tv_3W1Ts00NtzjP-N8Ir2acgQRgeMr92DE.jpeg?width=640&crop=smart&auto=webp&s=61d17522a4e7c1dc6604fa563e62e8a788093fbd",
+        "caption": "葬送的芙莉莲 官方主视觉"
+      },
+      {
+        "url": "https://i.redd.it/xg6i2damb19c1.png",
+        "caption": "半世纪流星雨 · 动画名场面"
+      },
+      {
+        "url": "https://i.redd.it/3vv9ko0uqxpc1.jpeg",
+        "caption": "芙莉莲的飞吻 · 经典剧照"
+      }
+    ]
+  },
+  {
+    "id": "c42",
+    "title": "上伊那牡丹",
+    "cat": "N",
+    "nominations": 1,
+    "votes": 0,
+    "reviews": [],
+    "images": [
+      {
+        "url": "https://a.storyblok.com/f/178900/1062x1500/6da944e1e8/kamiina-botan-yoeru-sugata-wa-yuri-no-hana-teaser-visual.jpg/m/filters:quality(95)format(webp)",
+        "caption": "动画化先导视觉图"
+      },
+      {
+        "url": "https://i.ebayimg.com/images/g/4PsAAeSwsotp2ukF/s-l400.jpg",
+        "caption": "单行本第 1–7 卷封面合集"
+      }
+    ]
+  },
+  {
+    "id": "c43",
+    "title": "超时空辉夜姬",
+    "cat": "A",
+    "nominations": 1,
+    "votes": 0,
+    "reviews": [],
+    "images": [
+      {
+        "url": "https://a.storyblok.com/f/178900/1200x1778/5edc77fd7a/cosmic-princess-kaguya-kv.jpg/m/filters:quality(95)format(webp)",
+        "caption": "超时空辉夜姬 官方主视觉"
+      },
+      {
+        "url": "https://preview.redd.it/cosmic-princess-kaguya-new-visual-v0-jrnct82qypbg1.jpeg?auto=webp&s=14fbdfed8f28fcc165456c8a7829645a98ed3ab7",
+        "caption": "新公开主视觉海报"
+      },
+      {
+        "url": "https://anitrendz.net/news/wp-content/uploads/2025/12/Cosmic-Princess-Kaguya-main-trailer-screenshot.png",
+        "caption": "正式预告 PV 画面"
+      }
+    ]
+  },
+  {
+    "id": "c44",
+    "title": "紫罗兰永恒花园",
+    "cat": "A",
+    "nominations": 1,
+    "votes": 0,
+    "reviews": [],
+    "images": [
+      {
+        "url": "https://external-preview.redd.it/violet-evergarden-movie-new-key-visual-v0-nQo_zWXhQTin7b6v4QMaEE9t3M7YmNhR2P5lohm77vo.jpeg?width=640&crop=smart&auto=webp&s=5ba4269a91bf87187847d36dd8f864038428a270",
+        "caption": "紫罗兰永恒花园 官方主视觉"
+      },
+      {
+        "url": "https://miro.medium.com/1*VfMGsjgWuU7vQFkKXoAtMg.jpeg",
+        "caption": "信笺之海 · 自动手记人偶"
+      },
+      {
+        "url": "https://images.steamusercontent.com/ugc/964217838311373526/791C132A9F1B0CD56BAC973763FC93F7F290EBCC/?imw=512&&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=false",
+        "caption": "湖面跃水 · 第7话名场面"
+      }
+    ]
+  },
+  {
+    "id": "c45",
+    "title": "原神",
+    "cat": "G",
+    "nominations": 1,
+    "votes": 0,
+    "reviews": [],
+    "images": [
+      {
+        "url": "https://static.wikia.nocookie.net/gensin-impact/images/5/51/Splashscreen_Default.png/revision/latest/scale-to-width-down/1200?cb=20220220205212",
+        "caption": "原神 官方主视觉"
+      },
+      {
+        "url": "https://preview.redd.it/prophecy-of-fontaine-3840x2160px-v0-3ceru7ywsd3d1.jpeg?auto=webp&s=4c43a8bda81dc44b612191bca414f250465dd5b6",
+        "caption": "枫丹廷夜景 · 4K 风景壁纸"
+      },
+      {
+        "url": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/5ab949d9-d365-49d3-9547-884593e0a39e/dend7ok-b7700f18-61fd-41b9-89bf-003292a93236.jpg/v1/fill/w_1920,h_1080,q_75,strp/moon_over_mondstadt_by_sevenics_dend7ok-fullview.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTA4MCIsInBhdGgiOiIvZi81YWI5NDlkOS1kMzY1LTQ5ZDMtOTU0Ny04ODQ1OTNlMGEzOWUvZGVuZDdvay1iNzcwMGYxOC02MWZkLTQxYjktODliZi0wMDMyOTJhOTMyMzYuanBnIiwid2lkdGgiOiI8PTE5MjAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.LMqSsU1bQLKwOcDraXgymLLYD2GjhfIhpA1LPkO45-Q",
+        "caption": "月下蒙德城 · 风景插画"
+      }
+    ]
+  },
+  {
+    "id": "c46",
+    "title": "痴情哥哥与病弱妹妹的乡间生活",
+    "cat": "G",
+    "nominations": 1,
+    "votes": 0,
+    "reviews": [],
+    "images": []
+  },
+  {
+    "id": "c47",
+    "title": "樱花庄的宠物女孩",
+    "cat": "A",
+    "nominations": 1,
+    "votes": 0,
+    "reviews": [],
+    "images": [
+      {
+        "url": "https://m.media-amazon.com/images/S/pv-target-images/761c73b19eadfe48d8792ad561f429f4e254eda903759dfbc20e1c03ffd9aa18.jpg",
+        "caption": "樱花庄的宠物女孩 官方主视觉"
+      },
+      {
+        "url": "https://animeanemoscope.wordpress.com/wp-content/uploads/2013/07/914636506_orig.jpg",
+        "caption": "樱花庄全员合影海报"
+      },
+      {
+        "url": "http://i.imgur.com/VvbKssg.jpg",
+        "caption": "椎名真白与青山七海 · 动画剧照"
+      }
+    ]
+  },
+  {
+    "id": "c48",
+    "title": "全职高手",
+    "cat": "N",
+    "nominations": 1,
+    "votes": 0,
+    "reviews": [],
+    "images": [
+      {
+        "url": "https://anitrendz.net/news/wp-content/uploads/2020/09/The-Kings-Avatar-Season-2-Feature-Image.png",
+        "caption": "全职高手 第二季主视觉"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/en/9/98/The_King%27s_Avatar_%282017_web_series%29_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+        "caption": "第一季荣耀首秀官方海报"
+      },
+      {
+        "url": "https://static.wikia.nocookie.net/the-kings-avatar/images/c/ca/Ye_Xiu_Anime.png/revision/latest/scale-to-width/360?cb=20240805012408",
+        "caption": "叶修 · 动画角色视觉"
+      }
+    ]
+  },
+  {
+    "id": "c49",
+    "title": "星之终途",
+    "cat": "G",
+    "nominations": 1,
+    "votes": 0,
+    "reviews": [
+      {
+        "author": "CTYSK",
+        "text": "虽然key社的其他作品也挺不错，但我更喜欢这种公路片的叙事方法，画风我也挺喜欢，作曲由ice这个不讲",
+        "source": "nomination"
+      }
+    ],
+    "images": [
+      {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2510770/capsule_616x353.jpg?t=1732683182",
+        "caption": "星之终途 Steam 官方封面"
+      },
+      {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2510770/header.jpg?t=1732683182",
+        "caption": "菲莉娅 · Key 社官方视觉"
+      },
+      {
+        "url": "https://images.steamusercontent.com/ugc/2499012105956906663/4DBAAE62744ABA1DC6EA66FC78962D4B3AE52D26/?imw=1024&&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=false",
+        "caption": "海风与泪光 · 游戏事件 CG"
+      }
+    ]
+  },
+  {
+    "id": "c50",
+    "title": "这里，是终末停滞委员会",
+    "cat": "N",
+    "nominations": 1,
+    "votes": 0,
+    "reviews": [
+      {
+        "author": "CTYSK",
+        "text": "我在玩《次元错位恋人》时被剧本吸引，认识了冯元起演这个小说家，因为世界观有所借鉴，所以在小说的世界观补全下，能更好的理解作者所创造的世界是怎样的。作者的战斗描写也是非常不错的😋，希望大家把两个作品都读完。",
+        "source": "nomination"
+      }
+    ],
+    "images": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/en/b/b3/Kochira%2C_Sh%C5%ABmatsu_Teitai_Iinkai_light_novel_volume_1_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+        "caption": "电击文库轻小说第一卷封面"
+      }
+    ]
+  },
+  {
+    "id": "c51",
+    "title": "黑岩射手",
+    "cat": "A",
+    "nominations": 1,
+    "votes": 0,
+    "reviews": [],
+    "images": [
+      {
+        "url": "https://a.storyblok.com/f/178900/640x905/b762386be4/3667209b33e7bf74bbfa7dff45099d121643343759_main.jpg/m/filters:quality(95)format(webp)",
+        "caption": "黑岩射手 官方视觉"
+      },
+      {
+        "url": "https://images.alphacoders.com/771/thumb-1920-771579.jpg",
+        "caption": "黑岩射手 vs 死亡主宰 · 战斗名场面"
+      },
+      {
+        "url": "https://images.goodsmile.info/cgm/images/product/20091023/2362/6677/large/d7ec8d086a34416d08cdc55d24a55c0d.jpg",
+        "caption": "huke 经典原画插图"
+      }
+    ]
+  },
+  {
+    "id": "c52",
+    "title": "美少女万华镜 -理与迷宫的少女-",
+    "cat": "G",
+    "nominations": 1,
+    "votes": 0,
+    "reviews": [],
+    "images": []
+  },
+  {
+    "id": "c53",
+    "title": "化物语",
+    "cat": "A",
+    "nominations": 1,
+    "votes": 0,
+    "reviews": [],
+    "images": [
+      {
+        "url": "https://static.wikia.nocookie.net/bakemonogatari1645/images/c/c6/Bakemonogatari_Poster.jpg/revision/latest?cb=20190707075638",
+        "caption": "化物语 官方海报"
+      },
+      {
+        "url": "http://i.imgur.com/8meJaJP.jpg",
+        "caption": "第12话星空之约 · 名场面"
+      },
+      {
+        "url": "https://preview.redd.it/whats-your-single-favorite-scene-in-the-series-no-v0-9viv9brpj5o41.jpg?auto=webp&s=d87f04b8ca5b29044aea925dcd00ae82aa2c8fab",
+        "caption": "战场原黑仪与阿良良木历"
+      }
+    ]
+  },
+  {
+    "id": "c54",
+    "title": "龙与虎",
+    "cat": "A",
+    "nominations": 1,
+    "votes": 0,
+    "reviews": [],
+    "images": [
+      {
+        "url": "https://rukminim3.flixcart.com/image/480/480/xif0q/poster/y/j/x/medium-popoint12399-toradora-anime-ryuuji-takasu-aisaka-taiga-original-imagkjrzjucgwzg6.jpeg?q=90",
+        "caption": "雪夜撑伞 · 官方海报"
+      },
+      {
+        "url": "https://i.redd.it/skvkon3qtjhe1.jpeg",
+        "caption": "大河与龙儿 · 动画剧照"
+      },
+      {
+        "url": "https://i.redd.it/dmyumg6x16361.jpg",
+        "caption": "圣诞夜 · 经典插画"
+      }
+    ]
+  },
+  {
+    "id": "c55",
+    "title": "青春猪头少年",
+    "cat": "A",
+    "nominations": 1,
+    "votes": 0,
+    "reviews": [],
+    "images": [
+      {
+        "url": "https://a.storyblok.com/f/178900/640x960/a97e01ddb3/rascal-does-not-dream-of-bunny-girl-senpai-key-visual.jpg/m/filters:quality(95)format(webp)",
+        "caption": "青春猪头少年 官方主视觉"
+      },
+      {
+        "url": "https://external-preview.redd.it/why-is-this-scene-so-cute-rascal-does-not-dream-of-bunny-v0-KFuh6CQsN0KNR55LViSjbNv9uAlRpPCTRIohEK7lHp4.png?format=pjpg&auto=webp&s=874842441774ff7a4001dd5bd53c7d852c6faf3a",
+        "caption": "樱岛麻衣与梓川咲太 · 动画剧照"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/en/d/d1/Rascal_Does_Not_Dream_of_a_Dreaming_Girl_film_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+        "caption": "怀梦美少女剧场版海报"
+      }
+    ]
+  },
+  {
+    "id": "c56",
+    "title": "Fate/stay night [Heaven's Feel]",
+    "cat": "A",
+    "nominations": 1,
+    "votes": 0,
+    "reviews": [],
+    "images": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/en/7/7c/Fate-stay_night_Heaven%27s_Feel_Trilogy_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+        "caption": "Heaven's Feel 剧场版海报"
+      },
+      {
+        "url": "https://external-preview.redd.it/saber-alter-vs-rider-fate-stay-night-heavens-feel-iii-v0-NTVrOWYwbnJzcjFkMaePIGAJF1Q3uNsMnDcFRbsUOYIS3DDBa8ZOxmevYwBR.png?format=pjpg&auto=webp&s=de40e45c3786e94cfd9680e4d41261da3d85cbf3",
+        "caption": "黑呆毛 vs Rider · 剧场版战斗名场面"
+      },
+      {
+        "url": "https://i.redd.it/h4zt6wnmtao71.jpg",
+        "caption": "卫宫士郎 · 第二章经典场景"
+      }
+    ]
+  },
+  {
+    "id": "c57",
+    "title": "Fate/stay night [Unlimited Blade Works]",
+    "cat": "A",
+    "nominations": 1,
+    "votes": 0,
+    "reviews": [],
+    "images": [
+      {
+        "url": "https://external-preview.redd.it/fate-stay-night-unlimited-blade-works-key-visual-ufotable-v0-YqN5Hxt9184CfU4dUH61goXfPDye5MWgMyp1MBI3w1Q.jpeg?auto=webp&s=ed34b869ec4243f81efa981cf395ed974b8b4665",
+        "caption": "UBW ufotable 官方主视觉"
+      },
+      {
+        "url": "https://static.wikia.nocookie.net/typemoon/images/1/1d/Archerubw.jpg/revision/latest?cb=20201128104241",
+        "caption": "无限剑制 · 红A 固有结界"
+      },
+      {
+        "url": "https://i0.wp.com/theglorioblog.com/wp-content/uploads/2015/06/uubw22manatransfer.jpg?fit=1200%2C675&ssl=1",
+        "caption": "远坂凛与卫宫士郎 · 动画剧照"
+      }
+    ]
+  },
+  {
+    "id": "c58",
+    "title": "JOJO的奇妙冒险 第三部 星尘斗士",
+    "cat": "A",
+    "nominations": 1,
+    "votes": 0,
+    "reviews": [],
+    "images": [
+      {
+        "url": "https://mediaproxy.tvtropes.org/width/1200/https://static.tvtropes.org/pmwiki/pub/images/stardustcrusaders_0.png",
+        "caption": "星尘斗士 官方主视觉"
+      },
+      {
+        "url": "https://i.redd.it/b948ayb9qxxg1.jpeg",
+        "caption": "承太郎 vs DIO · 世界名画"
+      },
+      {
+        "url": "https://static.jojowiki.com/images/thumb/c/c0/latest/20230204193123/Joestar_Group_Infobox_Anime.png/400px-Joestar_Group_Infobox_Anime.png",
+        "caption": "埃及打 DIO 团合影"
+      }
+    ]
+  },
+  {
+    "id": "c59",
+    "title": "近月少女的礼仪",
+    "cat": "G",
+    "nominations": 1,
+    "votes": 0,
+    "reviews": [],
+    "images": [
+      {
+        "url": "https://preview.redd.it/tsuki-ni-yorisou-otome-no-sahou-lilies-blooming-in-a-v0-xfywjz1nj7691.jpg?auto=webp&s=530f07514a3a5971bf48ba99f47be2b7bf2bab64",
+        "caption": "近月少女的礼仪 官方视觉"
+      },
+      {
+        "url": "https://konachan.net/jpeg/7dd816b9940c282fa3d24f9cca82b318/Konachan.com%20-%20149764%20game_cg%20navel_%28company%29%20sakurakouji_luna%20suzuhira_hiro%20tsuki_ni_yorisou_otome_no_sahou.jpg",
+        "caption": "樱小路露娜 · Navel 官方 CG"
+      },
+      {
+        "url": "https://s1.zerochan.net/Otome.Riron.to.Sono.Shuuhen.-Ecole.de.Paris-.600.1556642.jpg",
+        "caption": "巴黎篇 · 官方事件 CG"
+      }
+    ]
+  },
+  {
+    "id": "c60",
+    "title": "壳之少女",
+    "cat": "G",
+    "nominations": 1,
+    "votes": 0,
+    "reviews": [],
+    "images": [
+      {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/965810/2eb9ed41c57eba6c435466f1fdebea345db074b8/capsule_616x353.jpg?t=1773809259",
+        "caption": "壳之少女 Steam 官方封面"
+      },
+      {
+        "url": "https://s1.zerochan.net/Kara.no.Shoujo.2.600.1679209.jpg",
+        "caption": "Innocent Grey 经典插画"
+      },
+      {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/965810/ss_3b806845eafbc34fd1f428f977a3bdfd452970df.1920x1080.jpg?t=1773809259",
+        "caption": "游戏剧情截图"
+      }
+    ]
+  },
+  {
+    "id": "c61",
+    "title": "沙耶之歌",
+    "cat": "G",
+    "nominations": 1,
+    "votes": 0,
+    "reviews": [],
+    "images": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/en/8/81/Saya_no_Uta_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+        "caption": "沙耶之歌 官方封面"
+      },
+      {
+        "url": "https://static.wikia.nocookie.net/topstrongest/images/7/74/Saya-no-uta-6.jpg/revision/latest/scale-to-width-down/1600?cb=20201111124840",
+        "caption": "沙耶 · Nitroplus 经典插画"
+      },
+      {
+        "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/702050/ss_94cc109b97457d84a73002f4f95514b1ec3a8750.1920x1080.jpg?t=1789615775",
+        "caption": "Steam 游戏剧情画面"
+      }
+    ]
+  },
+  {
+    "id": "c62",
+    "title": "死亡笔记",
+    "cat": "C",
+    "nominations": 1,
+    "votes": 0,
+    "reviews": [],
+    "images": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/en/6/6f/Death_Note_Vol_1.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+        "caption": "死亡笔记 单行本封面"
+      },
+      {
+        "url": "https://i.redd.it/omtauuiissrb1.jpg",
+        "caption": "夜神月与 L · 经典智斗剧照"
+      },
+      {
+        "url": "https://i.ebayimg.com/images/g/Gb4AAOSwKsloUQXO/s-l1200.jpg",
+        "caption": "月、L 与琉克 · 官方黑白海报"
+      }
+    ]
+  },
+  {
+    "id": "c63",
+    "title": "来自深渊",
+    "cat": "A",
+    "nominations": 1,
+    "votes": 0,
+    "reviews": [],
+    "images": [
+      {
+        "url": "https://external-preview.redd.it/made-in-abyss-has-a-new-key-visual-on-its-official-site-v0-WuiOeQUcju6wU40Y0PZUh66N4y232k1Uixv0Y5c-NpA.jpeg?width=640&crop=smart&auto=webp&s=aaacc0cffdd4da8411894fbfd6999a9ed570e881",
+        "caption": "来自深渊 官方主视觉"
+      },
+      {
+        "url": "https://cdna.artstation.com/p/assets/images/images/050/437/658/large/xiaoxi-highresscreenshot00003.jpg?1654842054",
+        "caption": "奥斯镇与深渊全景"
+      },
+      {
+        "url": "https://preview.redd.it/nanachi-and-riko-being-adorable-v0-6p3mb7lv6i721.gif?format=png8&s=6085ac3ffbc2dc9d073653ca979108af35fd24ff",
+        "caption": "娜娜奇与莉可 · 动画剧照"
+      }
+    ]
+  }
+];
 
     function defaultState() {
       return { works: JSON.parse(JSON.stringify(DEMO_WORKS)), voterId: '', voterNickname: '', votesByVoter: {} };
@@ -620,7 +2139,7 @@
 
     function fireConfetti() {
       if (typeof window.confetti === 'function') {
-        window.confetti({ particleCount: 32, spread: 56, origin: { y: 0.72 }, colors: ['#B08D4F', '#E6CE9D', '#A63D32', '#1A1714', '#D6BA82'] });
+        window.confetti({ particleCount: 32, spread: 56, origin: { y: 0.72 }, colors: ['#F48FB1', '#FFD1DC', '#FFB7C5', '#B08D4F', '#E6CE9D', '#C84B5B'] });
       }
     }
 
@@ -667,8 +2186,8 @@
         const no = String(i + 1).padStart(2, '0');
         return `
           <button type="button" data-open-lightbox="${id}" class="plate-card shrink-0 w-44 sm:w-auto text-left cursor-pointer group">
-            <div class="aspect-[4/3] w-full overflow-hidden bg-ivorySoft">
-              ${buildCarouselHtml(id, imgs, w.title, { dots: true })}
+            <div class="aspect-[4/3] w-full overflow-hidden bg-ivorySoft rounded-lg">
+              ${buildCarouselHtml(id, imgs, w.title, { dots: true, highPriority: true, width: 480 })}
             </div>
             <div class="pt-2.5 pb-1 px-1 flex items-center justify-between gap-1.5 border-t border-hairline mt-1.5">
               <span class="font-serif text-[11px] font-semibold text-obsidian truncate">${escapeHtml(w.title.replace('塞尔达传说：', ''))}</span>
@@ -684,14 +2203,19 @@
       const imgs = getWorkImages(w);
       if (!w) return;
       document.getElementById('lightboxStage').classList.toggle('hidden', !imgs.length);
+      if (!imgs.length) {
+        document.getElementById('lbThumbs').classList.add('hidden');
+        return;
+      }
       lightboxIndex = ((lightboxIndex % imgs.length) + imgs.length) % imgs.length;
       const cur = imgs[lightboxIndex];
       const lbImg = document.getElementById('lightboxImg');
-      lbImg.onerror = function() {
-        if (WORK_ART_FALLBACK[lightboxWorkId] && lbImg.src !== WORK_ART_FALLBACK[lightboxWorkId]) {
-          lbImg.src = WORK_ART_FALLBACK[lightboxWorkId];
-        }
-      };
+      lbImg.style.display = '';
+      lbImg.dataset.errStep = '0';
+      lbImg.dataset.raw = cur.url;
+      lbImg.dataset.fallback = WORK_ART_FALLBACK[lightboxWorkId] || '';
+      lbImg.decoding = 'async';
+      lbImg.onerror = function() { window.__handleImgError(this); };
       lbImg.src = cur.url;
       lbImg.alt = `${w.title} - ${cur.caption || ''}`;
 
@@ -719,7 +2243,6 @@
       if (!w) return;
       if (!imgs.length) {
         document.getElementById('lbThumbs').classList.add('hidden');
-        return;
       }
       lightboxWorkId = workId;
       lightboxIndex = typeof startIdx === 'number' ? startIdx : 0;
@@ -779,8 +2302,8 @@
         if (q && !w.title.toLowerCase().includes(q)) return false;
         return true;
       });
-      if (voteSort === 'votes') list.sort((a, b) => (b.votes || 0) - (a.votes || 0));
-      else if (voteSort === 'noms') list.sort((a, b) => (b.nominations || 0) - (a.nominations || 0));
+      if (voteSort === 'votes') list.sort((a, b) => ((b.votes || 0) - (a.votes || 0)) || ((b.nominations || 0) - (a.nominations || 0)));
+      else if (voteSort === 'noms') list.sort((a, b) => ((b.nominations || 0) - (a.nominations || 0)) || ((b.votes || 0) - (a.votes || 0)));
       else list.sort((a, b) => a.title.localeCompare(b.title, 'zh-CN'));
 
       if (!list.length) {
@@ -788,37 +2311,59 @@
         return;
       }
 
-      container.innerHTML = list.map(w => {
+      const slice = list.slice(0, visibleVoteCount);
+      const remaining = Math.max(0, list.length - slice.length);
+      syncVoteLayoutUi();
+      const isTwoCol = voteCols === 2;
+      container.innerHTML = slice.map(w => {
         const meta = CAT_META[w.cat] || CAT_META.A;
         const voted = myVotes.includes(w.id);
         const pct = Math.round(((Number(w.votes) || 0) / maxVotes) * 100);
         const reviews = Array.isArray(w.reviews) ? w.reviews : [];
-        const shownReviews = reviews.slice(0, 2);
+        const shownReviews = isTwoCol ? reviews.slice(0, 1) : reviews.slice(0, 2);
         const imgs = getWorkImages(w);
+        const cardWrapCls = isTwoCol
+          ? 'gallery-card p-3 sm:p-4 flex flex-col gap-2.5 sm:gap-3'
+          : 'gallery-card p-4 flex flex-col gap-3';
+        const rowCls = isTwoCol
+          ? 'flex flex-col md:flex-row gap-2.5 md:gap-4 md:items-center'
+          : 'flex gap-4 items-center';
+        const thumbImgCls = isTwoCol
+          ? 'w-full aspect-[16/10] md:w-24 md:h-[72px] md:aspect-auto overflow-hidden shrink-0 bg-ivorySoft cursor-pointer group border border-[#B08D4F]/20 rounded-xl relative shadow-sm'
+          : 'w-24 h-[72px] overflow-hidden shrink-0 bg-ivorySoft cursor-pointer group border border-[#B08D4F]/20 rounded-xl relative shadow-sm';
+        const thumbFallbackCls = isTwoCol
+          ? `w-full aspect-[16/10] md:w-24 md:h-[72px] md:aspect-auto shrink-0 ${meta.bg} flex flex-col items-center justify-center ${meta.text} font-serif border border-[#B08D4F]/20 rounded-xl cursor-pointer hover:opacity-90 transition`
+          : `w-24 h-[72px] shrink-0 ${meta.bg} flex flex-col items-center justify-center ${meta.text} font-serif border border-[#B08D4F]/20 rounded-xl cursor-pointer hover:opacity-90 transition`;
+        const titleCls = isTwoCol
+          ? 'font-serif text-sm sm:text-base font-semibold text-obsidian truncate'
+          : 'font-serif text-base font-semibold text-obsidian truncate';
+        const voteBtnCls = isTwoCol
+          ? `shrink-0 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-[10px] sm:text-[11px] tracking-wider font-medium transition cursor-pointer inline-flex items-center gap-1 ${voted ? 'bg-gradient-to-r from-[#C84B5B] to-[#A63D32] text-white shadow-sm' : 'bg-[#FFFDF9] border border-[#B08D4F]/35 hover:border-[#E285A2] hover:bg-[#FFF5F8] text-obsidian'}`
+          : `shrink-0 px-3.5 py-1.5 rounded-full text-[11px] tracking-wider font-medium transition cursor-pointer inline-flex items-center gap-1 ${voted ? 'bg-gradient-to-r from-[#C84B5B] to-[#A63D32] text-white shadow-sm' : 'bg-[#FFFDF9] border border-[#B08D4F]/35 hover:border-[#E285A2] hover:bg-[#FFF5F8] text-obsidian'}`;
         return `
-          <div class="gallery-card p-4 flex flex-col gap-3 ${voted ? 'border-gold bg-[#FFFCF5]' : ''}">
-            <div class="flex gap-4 items-center">
+          <div class="${cardWrapCls} ${voted ? 'border-[#E285A2]/70 bg-gradient-to-br from-[#FFFDF9] to-[#FFF2F6]' : ''}">
+            <div class="${rowCls}">
               ${imgs.length ? `
-                <button type="button" data-open-lightbox="${escapeHtml(w.id)}" class="w-24 h-[72px] overflow-hidden shrink-0 bg-ivorySoft cursor-pointer group border border-hairline relative">
-                  ${buildCarouselHtml(w.id, imgs, w.title, { dots: false })}
-                  ${imgs.length > 1 ? `<span class="absolute bottom-1 right-1 z-10 px-1 py-0.5 text-[8px] font-serif text-[#F0D8A6]" style="background: rgba(20,17,14,0.7);">${imgs.length}图</span>` : ''}
+                <button type="button" data-open-lightbox="${escapeHtml(w.id)}" class="${thumbImgCls}">
+                  ${buildCarouselHtml(w.id, imgs, w.title, { dots: false, singleOnly: true, width: 360 })}
+                  ${imgs.length > 1 ? `<span class="absolute bottom-1 right-1 z-10 px-1.5 py-0.5 rounded-full text-[8px] font-serif text-[#F0D8A6]" style="background: rgba(20,17,14,0.72);">${imgs.length}图</span>` : ''}
                 </button>
               ` : `
-                <div class="w-20 h-[72px] shrink-0 ${meta.bg} flex flex-col items-center justify-center ${meta.text} font-serif border border-hairline">
+                <button type="button" data-open-lightbox="${escapeHtml(w.id)}" class="${thumbFallbackCls}">
                   <span class="text-lg font-semibold leading-none">${w.cat}</span>
                   <span class="text-[9px] tracking-widest mt-1">${meta.short}</span>
-                </div>
+                </button>
               `}
               <div class="min-w-0 flex-1 space-y-2">
-                <div class="flex items-start justify-between gap-2">
+                <div class="flex items-start justify-between gap-1.5 sm:gap-2">
                   <div class="min-w-0">
-                    <div class="flex items-center gap-2 mb-0.5">
-                      <span class="text-[9px] tracking-widest px-1.5 py-0.5 font-medium ${meta.bg} ${meta.text}">${meta.short}</span>
+                    <div class="flex items-center gap-1.5 mb-0.5">
+                      <span class="text-[9px] tracking-widest px-1.5 py-0.5 rounded-md font-medium ${meta.bg} ${meta.text}">${meta.short}</span>
                       <span class="text-[10px] text-umber">${w.nominations} 提名</span>
                     </div>
-                    <h3 class="font-serif text-base font-semibold text-obsidian truncate">《${escapeHtml(w.title)}》</h3>
+                    <h3 class="${titleCls}" title="《${escapeHtml(w.title)}》">《${escapeHtml(w.title)}》</h3>
                   </div>
-                  <button type="button" data-toggle-vote="${escapeHtml(w.id)}" class="shrink-0 px-3 py-1.5 text-[11px] tracking-wider font-medium transition cursor-pointer inline-flex items-center gap-1 ${voted ? 'bg-seal text-white' : 'bg-ivory border border-hairline hover:border-obsidian text-obsidian'}">
+                  <button type="button" data-toggle-vote="${escapeHtml(w.id)}" class="${voteBtnCls}">
                     <i data-lucide="${voted ? 'check' : 'plus'}" class="w-3 h-3"></i>
                     <span>${voted ? '已选' : '投票'}</span>
                   </button>
@@ -828,29 +2373,52 @@
                     <span class="text-umber tracking-wide">实时得票</span>
                     <strong class="font-serif text-xs text-obsidian">${w.votes} 票</strong>
                   </div>
-                  <div class="h-1 bg-ivorySoft overflow-hidden">
-                    <div class="h-full progress-bar" style="width:${pct}%; background-color:${voted ? '#A63D32' : meta.bar};"></div>
+                  <div class="h-1.5 bg-[#F3E9E2] rounded-full overflow-hidden">
+                    <div class="h-full progress-bar rounded-full" style="width:${pct}%; background-color:${voted ? '#A63D32' : meta.bar};"></div>
                   </div>
                 </div>
               </div>
             </div>
             ${shownReviews.length ? `
-              <div class="pt-2.5 border-t border-hairline space-y-1.5">
+              <div class="pt-2 border-t border-hairline space-y-1.5">
                 ${shownReviews.map(r => {
                   const isVote = r.source === 'vote';
                   return `
-                    <div class="flex items-start gap-2 text-[11px] leading-relaxed">
-                      <span class="shrink-0 mt-0.5 px-1.5 py-0.5 text-[9px] tracking-wider ${isVote ? 'bg-[#F8E6E4] text-seal' : 'bg-goldSoft text-[#7A5E2B]'}">${isVote ? '投票' : '提名'}</span>
-                      <p class="text-umber line-clamp-2 flex-1"><span class="text-obsidian">“${escapeHtml(r.text)}”</span> <span class="text-[10px] opacity-80">—— ${escapeHtml(r.author || '匿名群U')}</span></p>
+                    <div class="flex items-start gap-1.5 sm:gap-2 text-[11px] leading-relaxed">
+                      <span class="shrink-0 mt-0.5 px-1.5 py-0.5 rounded text-[9px] tracking-wider ${isVote ? 'bg-[#F8E6E4] text-seal' : 'bg-goldSoft text-[#7A5E2B]'}">${isVote ? '投票' : '提名'}</span>
+                      <p class="text-umber ${isTwoCol ? 'line-clamp-1 sm:line-clamp-2' : 'line-clamp-2'} flex-1"><span class="text-obsidian">“${escapeHtml(r.text)}”</span> <span class="text-[10px] opacity-80">—— ${escapeHtml(r.author || '匿名群U')}</span></p>
                     </div>
                   `;
                 }).join('')}
-                ${reviews.length > 2 ? `<button type="button" data-open-lightbox="${escapeHtml(w.id)}" class="text-[10px] text-gold hover:underline cursor-pointer">查看全部 ${reviews.length} 条提名与投票理由 →</button>` : ''}
+                ${reviews.length > shownReviews.length ? `<button type="button" data-open-lightbox="${escapeHtml(w.id)}" class="text-[10px] text-gold hover:underline cursor-pointer">查看全部 ${reviews.length} 条理由 →</button>` : ''}
               </div>
             ` : ''}
           </div>
         `;
-      }).join('');
+      }).join('') + (remaining > 0 ? `
+        <div id="loadMoreSentinel" class="col-span-full py-6 flex justify-center">
+          <button type="button" id="loadMoreBtn" class="px-7 py-2.5 rounded-full bg-[#FFFEFC]/95 border border-[#B08D4F]/35 hover:border-[#E285A2] hover:bg-[#FFF5F8] text-xs tracking-widest text-obsidian transition cursor-pointer inline-flex items-center gap-2 shadow-sm">
+            <span>加载更多作品（剩余 ${remaining} 部）</span>
+          </button>
+        </div>
+      ` : '');
+      if (loadMoreObserver) { loadMoreObserver.disconnect(); loadMoreObserver = null; }
+      if (remaining > 0) {
+        const loadBtn = document.getElementById('loadMoreBtn');
+        const triggerMore = () => {
+          visibleVoteCount += PAGE_SIZE;
+          renderVoteGrid();
+        };
+        if (loadBtn) loadBtn.addEventListener('click', triggerMore);
+        const sentinel = document.getElementById('loadMoreSentinel');
+        if (sentinel && 'IntersectionObserver' in window) {
+          loadMoreObserver = new IntersectionObserver(entries => {
+            if (entries.some(e => e.isIntersecting)) triggerMore();
+          }, { rootMargin: '320px' });
+          loadMoreObserver.observe(sentinel);
+        }
+      }
+      if (window.lucide) lucide.createIcons();
     }
 
     function getTop12() {
@@ -874,15 +2442,15 @@
       }).join('');
       document.getElementById('catLegend').innerHTML = ['A', 'C', 'G', 'N'].map(k => `
         <span class="inline-flex items-center gap-2">
-          <span class="w-2 h-2" style="background:${CAT_META[k].bar};"></span>
+          <span class="w-2.5 h-2.5 rounded-full" style="background:${CAT_META[k].bar};"></span>
           <span>${CAT_META[k].short} ${counts[k]}</span>
         </span>
       `).join('');
 
       const plaques = [
-        { num: 'Ⅰ', label: '澄器魁首', border: 'border-[#B08D4F]' },
-        { num: 'Ⅱ', label: '第二澄器', border: 'border-[#8D969E]' },
-        { num: 'Ⅲ', label: '第三澄器', border: 'border-[#A67862]' }
+        { num: 'Ⅰ', label: '澄器魁首', border: 'border-t-[3px] border-t-[#C9A055] ring-1 ring-[#C9A055]/25' },
+        { num: 'Ⅱ', label: '第二澄器', border: 'border-t-[3px] border-t-[#9AA3AC] ring-1 ring-[#9AA3AC]/20' },
+        { num: 'Ⅲ', label: '第三澄器', border: 'border-t-[3px] border-t-[#C4836B] ring-1 ring-[#C4836B]/20' }
       ];
       document.getElementById('top3Grid').innerHTML = top3.map((w, i) => {
         const meta = CAT_META[w.cat] || CAT_META.A;
@@ -890,15 +2458,15 @@
         const imgs = getWorkImages(w);
         const quote = (w.reviews && w.reviews[0]) ? w.reviews[0].text : '全群公认的典藏之作。';
         return `
-          <article class="gallery-card border-t-2 ${p.border} overflow-hidden flex flex-col justify-between">
+          <article class="gallery-card ${p.border} overflow-hidden flex flex-col justify-between">
             <div>
               ${imgs.length ? `
                 <button type="button" data-open-lightbox="${escapeHtml(w.id)}" class="block relative aspect-[16/10] w-full overflow-hidden bg-ivorySoft cursor-pointer group">
                   ${buildCarouselHtml(w.id, imgs, w.title, { dots: true })}
                   <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(to top, rgba(20,17,14,0.6) 0%, rgba(20,17,14,0) 60%);"></div>
-                  <span class="absolute top-3 left-3 font-serif text-xl text-white drop-shadow leading-none">${p.num}</span>
-                  <span class="absolute top-3 right-3 seal-stamp px-2 py-0.5 text-[10px] font-semibold">${p.label}</span>
-                  <span class="absolute bottom-2.5 left-3 px-2 py-0.5 text-[9px] tracking-widest font-medium ${meta.bg} ${meta.text}">${meta.short}</span>
+                  <span class="absolute top-3 left-3 w-8 h-8 rounded-full bg-[#1A1614]/70 backdrop-blur-md border border-[#E6CE9D]/50 flex items-center justify-center font-serif text-sm text-[#F6DFB0] shadow">${p.num}</span>
+                  <span class="absolute top-3 right-3 seal-stamp rounded-full px-2.5 py-0.5 text-[10px] font-semibold shadow-sm">${p.label}</span>
+                  <span class="absolute bottom-2.5 left-3 px-2.5 py-0.5 rounded-full text-[9px] tracking-widest font-medium ${meta.bg} ${meta.text} shadow-sm">${meta.short}</span>
                 </button>
               ` : `
                 <div class="p-5 pb-0 flex items-center justify-between">
@@ -927,8 +2495,8 @@
         return `
           <div class="gallery-card p-3.5 flex items-center gap-3.5">
             ${imgs.length ? `
-              <button type="button" data-open-lightbox="${escapeHtml(w.id)}" class="w-16 h-12 overflow-hidden shrink-0 relative cursor-pointer border border-hairline">
-                ${buildCarouselHtml(w.id, imgs, w.title, { dots: false })}
+              <button type="button" data-open-lightbox="${escapeHtml(w.id)}" class="w-16 h-12 rounded-xl overflow-hidden shrink-0 relative cursor-pointer border border-[#B08D4F]/25 shadow-sm">
+                ${buildCarouselHtml(w.id, imgs, w.title, { dots: false, singleOnly: true, width: 360 })}
                 <span class="absolute top-0 left-0 z-10 px-1 text-[#E6CE9D] font-serif text-[9px]" style="background: rgba(26,23,20,0.75);">${rank}</span>
               </button>
             ` : `
@@ -1061,7 +2629,7 @@
     document.getElementById('voteFilterBar').addEventListener('click', e => {
       const btn = e.target.closest('.vfilter-pill');
       if (!btn) return;
-      voteFilter = btn.dataset.filter;
+      voteFilter = btn.dataset.filter; visibleVoteCount = PAGE_SIZE;
       document.querySelectorAll('.vfilter-pill').forEach(b => {
         const active = b.dataset.filter === voteFilter;
         b.classList.toggle('bg-obsidian', active);
@@ -1074,8 +2642,8 @@
       if (window.lucide) lucide.createIcons();
     });
 
-    document.getElementById('voteSort').addEventListener('change', e => { voteSort = e.target.value; renderVoteGrid(); if (window.lucide) lucide.createIcons(); });
-    document.getElementById('voteSearch').addEventListener('input', e => { voteSearch = e.target.value; renderVoteGrid(); if (window.lucide) lucide.createIcons(); });
+    document.getElementById('voteSort').addEventListener('change', e => { voteSort = e.target.value; visibleVoteCount = PAGE_SIZE; renderVoteGrid(); if (window.lucide) lucide.createIcons(); });
+    document.getElementById('voteSearch').addEventListener('input', e => { voteSearch = e.target.value; visibleVoteCount = PAGE_SIZE; renderVoteGrid(); if (window.lucide) lucide.createIcons(); });
 
     document.body.addEventListener('click', e => {
       const lb = e.target.closest('[data-open-lightbox]');
@@ -1132,9 +2700,21 @@
           if (count <= 1) return;
           if (el.matches(':hover')) return;
           if ((tick + idx) % 2 !== 0) return; // gentle staggered cadence
-          const next = ((Number(el.dataset.index) || 0) + 1) % count;
+          const slides = Array.from(el.querySelectorAll('.carousel-slide'));
+          const cur = Number(el.dataset.index) || 0;
+          let next = -1;
+          for (let step = 1; step < count; step++) {
+            const cand = (cur + step) % count;
+            const im = slides[cand];
+            if (im && im.complete && im.naturalWidth > 1 && im.dataset.failed !== '1') {
+              im.style.visibility = 'visible';
+              next = cand;
+              break;
+            }
+          }
+          if (next === -1) return;
           el.dataset.index = String(next);
-          el.querySelectorAll('.carousel-slide').forEach((img, i) => img.classList.toggle('is-active', i === next));
+          slides.forEach((img, i) => img.classList.toggle('is-active', i === next));
           el.querySelectorAll('[data-dot]').forEach((dot, i) => {
             dot.classList.toggle('bg-[#F0D8A6]', i === next);
             dot.classList.toggle('w-3', i === next);
@@ -1172,7 +2752,6 @@
     document.getElementById('closeDataModalBtn').addEventListener('click', () => { modal.classList.add('hidden'); modal.classList.remove('flex'); });
     modal.addEventListener('click', e => { if (e.target === modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); } });
     document.getElementById('exportJsonBtn').addEventListener('click', () => { downloadFile('chengqi_data.json', JSON.stringify(state.works, null, 2), 'application/json'); showToast('已导出 JSON 备份'); });
-    document.getElementById('resetDemoBtn').addEventListener('click', () => { state = defaultState(); saveState(); modal.classList.add('hidden'); modal.classList.remove('flex'); showToast('已重置演示数据'); renderAll(); });
 
     // Subtle slow drifting petals
     const canvas = document.getElementById('petalCanvas');
@@ -1180,24 +2759,63 @@
     let petals = [];
     let petalRaf = null;
     function resizePetals() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    const SAKURA_PALETTE = [
+      [255, 198, 214],
+      [252, 178, 200],
+      [246, 152, 182],
+      [255, 218, 228],
+      [242, 168, 194]
+    ];
     function initPetals() {
       resizePetals();
-      petals = Array.from({ length: 12 }, () => ({
-        x: Math.random() * canvas.width, y: Math.random() * canvas.height,
-        r: 3 + Math.random() * 4, vx: -0.2 - Math.random() * 0.25, vy: 0.28 + Math.random() * 0.42,
-        angle: Math.random() * Math.PI * 2, spin: (Math.random() - 0.5) * 0.015, alpha: 0.22 + Math.random() * 0.26
+      const count = window.innerWidth < 640 ? 18 : 26;
+      petals = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: 5.5 + Math.random() * 5.5,
+        vx: -0.32 - Math.random() * 0.42,
+        vy: 0.48 + Math.random() * 0.62,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.022,
+        flip: Math.random() * Math.PI * 2,
+        flipSpeed: 0.018 + Math.random() * 0.024,
+        swayAmp: 0.25 + Math.random() * 0.45,
+        alpha: 0.42 + Math.random() * 0.36,
+        rgb: SAKURA_PALETTE[Math.floor(Math.random() * SAKURA_PALETTE.length)]
       }));
+    }
+    function drawSakuraShape(s) {
+      ctx.beginPath();
+      ctx.moveTo(0, -s * 0.85);
+      ctx.bezierCurveTo(s * 0.72, -s * 0.72, s * 0.95, s * 0.25, s * 0.16, s * 0.85);
+      ctx.lineTo(0, s * 0.52);
+      ctx.lineTo(-s * 0.16, s * 0.85);
+      ctx.bezierCurveTo(-s * 0.95, s * 0.25, -s * 0.72, -s * 0.72, 0, -s * 0.85);
+      ctx.closePath();
     }
     function drawPetals() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       if (petalsEnabled) {
         petals.forEach(p => {
-          p.x += p.vx + Math.sin(p.angle) * 0.18; p.y += p.vy; p.angle += p.spin;
-          if (p.y > canvas.height + 14) { p.y = -12; p.x = Math.random() * (canvas.width + 60); }
-          if (p.x < -14) p.x = canvas.width + 12;
-          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.angle);
-          ctx.fillStyle = `rgba(214, 186, 130, ${p.alpha})`;
-          ctx.beginPath(); ctx.ellipse(0, 0, p.r, p.r * 0.5, 0, 0, Math.PI * 2); ctx.fill();
+          p.x += p.vx + Math.sin(p.angle) * p.swayAmp;
+          p.y += p.vy;
+          p.angle += p.spin;
+          p.flip += p.flipSpeed;
+          if (p.y > canvas.height + 20) {
+            p.y = -18;
+            p.x = Math.random() * (canvas.width + 80);
+          }
+          if (p.x < -20) p.x = canvas.width + 18;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.scale(1, 0.45 + 0.55 * Math.abs(Math.cos(p.flip)));
+          const grad = ctx.createLinearGradient(0, -p.size, 0, p.size);
+          grad.addColorStop(0, `rgba(255, 240, 245, ${p.alpha})`);
+          grad.addColorStop(1, `rgba(${p.rgb[0]}, ${p.rgb[1]}, ${p.rgb[2]}, ${p.alpha})`);
+          ctx.fillStyle = grad;
+          drawSakuraShape(p.size);
+          ctx.fill();
           ctx.restore();
         });
       }
@@ -1205,13 +2823,35 @@
     }
     document.getElementById('togglePetalsBtn').addEventListener('click', () => {
       petalsEnabled = !petalsEnabled;
-      canvas.style.opacity = petalsEnabled ? '0.5' : '0';
-      document.getElementById('petalBtnLabel').textContent = petalsEnabled ? '氛围花瓣' : '已关花瓣';
+      canvas.style.opacity = petalsEnabled ? '0.85' : '0';
+      document.getElementById('petalBtnLabel').textContent = petalsEnabled ? '樱花飘落' : '已关樱花';
     });
     window.addEventListener('resize', resizePetals);
 
     updateCountdown();
     setInterval(updateCountdown, 30000);
+    const layoutToggle = document.getElementById('voteLayoutToggle');
+    if (layoutToggle) {
+      layoutToggle.addEventListener('click', e => {
+        const btn = e.target.closest('.vcols-btn');
+        if (!btn) return;
+        const nextCols = Number(btn.dataset.cols);
+        if (nextCols !== 1 && nextCols !== 2) return;
+        voteCols = nextCols;
+        try { localStorage.setItem('chengqi_vote_cols', String(voteCols)); } catch (err) {}
+        renderVoteGrid();
+      });
+    }
+    const backTopBtn = document.getElementById('backToTopBtn');
+    if (backTopBtn) {
+      window.addEventListener('scroll', () => {
+        const show = window.scrollY > 420;
+        backTopBtn.classList.toggle('opacity-0', !show);
+        backTopBtn.classList.toggle('pointer-events-none', !show);
+        backTopBtn.classList.toggle('translate-y-3', !show);
+      }, { passive: true });
+      backTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    }
     async function syncFromServer() {
       try {
         const res = await fetch('/api/state?voter_id=' + encodeURIComponent(state.voterId || ''));

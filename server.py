@@ -42,20 +42,39 @@ def init_db():
     if os.path.exists(WORKS_JSON):
         with open(WORKS_JSON, "r", encoding="utf-8") as f:
             items = json.load(f)
+        valid_ids = [item["id"] for item in items]
+        # Remove obsolete demo rows (e.g. w1..w15) not in the official works.json
+        if valid_ids:
+            placeholders = ",".join("?" for _ in valid_ids)
+            c.execute(f"DELETE FROM works WHERE id NOT IN ({placeholders})", valid_ids)
+            c.execute(f"DELETE FROM voter_log WHERE work_id NOT IN ({placeholders})", valid_ids)
         for item in items:
-            c.execute(
-                """INSERT OR IGNORE INTO works (id, title, cat, nominations, votes, reviews_json, images_json)
-                   VALUES (?, ?, ?, ?, ?, ?, ?)""",
-                (
-                    item["id"],
-                    item["title"],
-                    item["cat"],
-                    int(item.get("nominations", 1)),
-                    int(item.get("votes", 0)),
-                    json.dumps(item.get("reviews", []), ensure_ascii=False),
-                    json.dumps(item.get("images", []), ensure_ascii=False),
-                ),
-            )
+            exists = c.execute("SELECT 1 FROM works WHERE id=?", (item["id"],)).fetchone()
+            if not exists:
+                c.execute(
+                    """INSERT INTO works (id, title, cat, nominations, votes, reviews_json, images_json)
+                       VALUES (?, ?, ?, ?, ?, ?, ?)""",
+                    (
+                        item["id"],
+                        item["title"],
+                        item["cat"],
+                        int(item.get("nominations", 1)),
+                        int(item.get("votes", 0)),
+                        json.dumps(item.get("reviews", []), ensure_ascii=False),
+                        json.dumps(item.get("images", []), ensure_ascii=False),
+                    ),
+                )
+            else:
+                c.execute(
+                    """UPDATE works SET title=?, cat=?, nominations=?, images_json=? WHERE id=?""",
+                    (
+                        item["title"],
+                        item["cat"],
+                        int(item.get("nominations", 1)),
+                        json.dumps(item.get("images", []), ensure_ascii=False),
+                        item["id"],
+                    ),
+                )
     conn.commit()
     conn.close()
 
@@ -104,7 +123,7 @@ class Handler(SimpleHTTPRequestHandler):
             conn = sqlite3.connect(DB_PATH)
             c = conn.cursor()
             rows = c.execute(
-                "SELECT id, title, cat, nominations, votes, reviews_json, images_json FROM works ORDER BY votes DESC, nominations DESC"
+                "SELECT id, title, cat, nominations, votes, reviews_json, images_json FROM works ORDER BY votes DESC, nominations DESC, id ASC"
             ).fetchall()
             my_votes = []
             if voter_id:
